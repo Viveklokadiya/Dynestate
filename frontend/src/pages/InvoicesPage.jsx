@@ -1,138 +1,94 @@
 import { Link } from "react-router-dom";
-import { useMemo, useState } from "react";
 import { useInvoices } from "../hooks/useInvoices";
 
-function formatCurrency(amount) {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(amount || 0));
-}
-
-function formatDate(value) {
-  if (!value) return "—";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "—";
-  return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(date);
-}
+const fmt = n => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(Number(n || 0));
 
 export default function InvoicesPage() {
   const invoicesQuery = useInvoices();
-  const [search, setSearch] = useState("");
-
   const invoices = invoicesQuery.data?.invoices ?? [];
+  const { isLoading, isError, error } = invoicesQuery;
 
-  const filteredInvoices = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    if (!q) return invoices;
-    return invoices.filter((inv) =>
-      [inv.invoiceNumber, inv.dealName, inv.propertyName]
-        .filter(Boolean)
-        .some((v) => String(v).toLowerCase().includes(q))
-    );
-  }, [invoices, search]);
-
-  const totalAmount = useMemo(
-    () => invoices.reduce((sum, inv) => sum + Number(inv.amount || 0), 0),
-    [invoices]
-  );
+  const totalAmount = invoices.reduce((s, i) => s + Number(i.amount ?? 0), 0);
 
   return (
-    <div className="p-6 md:p-8 max-w-4xl mx-auto">
+    <div className="p-6 md:p-8 max-w-5xl mx-auto space-y-6">
+
       {/* Header */}
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-900 font-headline">Invoices</h1>
-        <p className="text-slate-400 text-sm mt-1">Your payment records and transaction history.</p>
+      <div className="animate-fade-up">
+        <p className="eyebrow mb-1">Finance</p>
+        <h1 className="font-headline font-extrabold text-3xl text-on-surface">Invoices</h1>
+        <p className="text-sm text-on-surface-muted mt-1">All payments received.</p>
       </div>
 
       {/* Summary cards */}
-      <div className="grid grid-cols-2 gap-3 mb-6">
-        <div className="bg-white rounded-xl border border-slate-100 px-4 py-3">
-          <p className="text-xs text-slate-400 mb-1">Total Invoices</p>
-          <p className="text-base font-bold font-headline text-slate-900">{invoices.length}</p>
-        </div>
-        <div className="bg-white rounded-xl border border-slate-100 px-4 py-3">
-          <p className="text-xs text-slate-400 mb-1">Total Paid</p>
-          <p className="text-base font-bold font-headline text-slate-900">{formatCurrency(totalAmount)}</p>
-        </div>
+      <div className="grid grid-cols-2 gap-4 animate-fade-up" style={{ animationDelay: "0.05s" }}>
+        {[
+          { label: "Total Invoices", value: invoices.length, icon: "receipt_long",  color: "#0ea5e9", bg: "#e0f2fe" },
+          { label: "Total Paid",     value: fmt(totalAmount), icon: "check_circle", color: "#10b981", bg: "#d1fae5" },
+        ].map(({ label, value, icon, color, bg }) => (
+          <div key={label} className="stat-card">
+            <div className="w-9 h-9 rounded-xl flex items-center justify-center mb-2" style={{ background: bg }}>
+              <span className="material-symbols-outlined" style={{ fontSize: 19, color }}>{icon}</span>
+            </div>
+            <p className="font-headline font-extrabold text-xl text-on-surface">{value}</p>
+            <p className="text-xs font-semibold text-on-surface-muted">{label}</p>
+          </div>
+        ))}
       </div>
 
-      {/* Table */}
-      <div className="bg-white rounded-xl border border-slate-100 overflow-hidden">
-        {/* Table header */}
-        <div className="flex items-center justify-between px-5 py-3 border-b border-slate-100">
-          <p className="text-sm font-semibold text-slate-700">All Invoices</p>
-          <div className="relative">
-            <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[16px]">search</span>
-            <input
-              type="text"
-              placeholder="Search invoices…"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="pl-8 pr-4 py-1.5 rounded-lg border border-slate-200 text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 w-48"
-            />
-          </div>
+      {/* Table card */}
+      <div className="card overflow-hidden animate-fade-up" style={{ animationDelay: "0.10s" }}>
+        <div className="px-5 py-4 border-b border-border">
+          <h2 className="font-headline font-bold text-lg text-on-surface">Payment History</h2>
         </div>
 
-        {/* Loading */}
-        {invoicesQuery.isLoading && (
-          <div className="p-10 text-center text-sm text-slate-400">Loading invoices…</div>
-        )}
-
-        {/* Error */}
-        {invoicesQuery.isError && (
-          <div className="m-4 bg-red-50 text-red-700 rounded-lg px-4 py-3 text-sm">
-            {invoicesQuery.error.message}
+        {isLoading && <div className="p-10 text-center text-sm text-on-surface-muted">Loading invoices…</div>}
+        {isError   && (
+          <div className="p-6">
+            <p className="alert-error"><span className="material-symbols-outlined text-base">error</span>{error.message}</p>
           </div>
         )}
 
-        {/* Empty */}
-        {!invoicesQuery.isLoading && !invoicesQuery.isError && filteredInvoices.length === 0 && (
-          <div className="p-10 text-center">
-            <span className="material-symbols-outlined text-4xl text-slate-300 mb-3 block">receipt_long</span>
-            <p className="text-sm font-medium text-slate-600">No invoices found</p>
-            {search && (
-              <button className="text-xs text-primary mt-2 hover:underline" onClick={() => setSearch("")}>
-                Clear search
-              </button>
-            )}
+        {!isLoading && !isError && invoices.length === 0 && (
+          <div className="p-12 text-center">
+            <span className="material-symbols-outlined text-4xl text-on-surface-dim block mb-2">receipt_long</span>
+            <p className="text-sm text-on-surface-muted">No invoices found.</p>
           </div>
         )}
 
-        {/* Rows */}
-        {!invoicesQuery.isLoading && !invoicesQuery.isError && filteredInvoices.length > 0 && (
-          <>
-            {/* Column headers */}
-            <div className="grid grid-cols-4 gap-3 px-5 py-2 border-b border-slate-50 bg-slate-50/60">
-              {["Invoice", "Deal / Property", "Amount", "Date"].map((h) => (
-                <p key={h} className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">{h}</p>
-              ))}
-            </div>
-            <div className="divide-y divide-slate-50">
-              {filteredInvoices.map((invoice) => (
-                <div key={invoice.id} className="grid grid-cols-4 gap-3 px-5 py-3.5 items-center text-sm hover:bg-slate-50 transition-colors">
-                  <div>
-                    <p className="font-semibold text-slate-800 text-xs">{invoice.invoiceNumber}</p>
-                    <p className="text-[11px] text-slate-400">#{invoice.dealId}</p>
-                  </div>
-                  <div>
-                    <p className="font-medium text-slate-700 text-xs truncate">{invoice.dealName}</p>
-                    <p className="text-[11px] text-slate-400 truncate">{invoice.propertyName}</p>
-                  </div>
-                  <p className="font-semibold text-slate-800 text-xs">{formatCurrency(invoice.amount)}</p>
-                  <div className="flex items-center gap-2">
-                    <p className="text-xs text-slate-400">{formatDate(invoice.issueDate)}</p>
-                    <Link
-                      to={`/invoices/${invoice.dealId}`}
-                      className="ml-auto text-[11px] font-semibold text-slate-500 border border-slate-200 rounded px-2 py-1 hover:bg-slate-100 transition-colors whitespace-nowrap"
-                    >
-                      View
-                    </Link>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="px-5 py-3 border-t border-slate-50">
-              <p className="text-xs text-slate-400">{filteredInvoices.length} invoice{filteredInvoices.length !== 1 ? "s" : ""}</p>
-            </div>
-          </>
+        {invoices.length > 0 && (
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-border bg-surface-2">
+                  {["Invoice #", "Property", "Amount", "Date"].map(h => (
+                    <th key={h} className="px-5 py-3 text-left text-[10px] font-bold uppercase tracking-wider text-on-surface-muted">{h}</th>
+                  ))}
+                  <th className="px-5 py-3" />
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {invoices.map(inv => (
+                  <tr key={inv.id} className="hover:bg-surface-2 transition-colors">
+                    <td className="px-5 py-3.5 font-mono text-xs text-on-surface-mid">{inv.invoiceNumber ?? `#${inv.id}`}</td>
+                    <td className="px-5 py-3.5 font-medium text-on-surface">{inv.propertyName ?? "—"}</td>
+                    <td className="px-5 py-3.5 font-headline font-bold text-on-surface">{fmt(inv.amount)}</td>
+                    <td className="px-5 py-3.5 text-on-surface-muted">{inv.dueDate ?? inv.issueDate ?? "—"}</td>
+                    <td className="px-5 py-3.5 text-right">
+                      <span className="badge badge-emerald mr-3">Paid</span>
+                      <Link
+                        to={`/invoices/${inv.id}`}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-teal-600 hover:text-teal-700 transition-colors"
+                      >
+                        View
+                        <span className="material-symbols-outlined" style={{ fontSize: 14 }}>arrow_forward</span>
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </div>

@@ -1,26 +1,19 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 
-function NavItem({ to, icon, children }) {
-  return (
-    <NavLink
-      to={to}
-      className={({ isActive }) =>
-        isActive
-          ? "flex items-center gap-3 bg-white text-secondary rounded-lg px-3 py-2.5 shadow-sm border border-slate-100 transition-all"
-          : "flex items-center gap-3 text-slate-500 px-3 py-2.5 hover:bg-white hover:text-slate-700 rounded-lg transition-all"
-      }
-    >
-      <span className="material-symbols-outlined text-[20px]">{icon}</span>
-      <span className="font-medium text-sm font-body">{children}</span>
-    </NavLink>
-  );
-}
+const NAV = [
+  { to: "/dashboard",   icon: "grid_view",      label: "Dashboard"  },
+  { to: "/properties",  icon: "apartment",       label: "Properties" },
+  { to: "/site-visits", icon: "calendar_month",  label: "Site Visits"},
+  { to: "/invoices",    icon: "receipt_long",    label: "Invoices"   },
+  { to: "/profile",     icon: "manage_accounts", label: "Profile"    }
+];
 
 export default function AppShell() {
-  const navigate = useNavigate();
-  const email = localStorage.getItem("portalUserEmail");
-  const name = localStorage.getItem("portalUserName") || email || "";
+  const navigate     = useNavigate();
+  const email        = localStorage.getItem("portalUserEmail");
+  const name         = localStorage.getItem("portalUserName") || email || "";
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     if (!email) navigate("/login", { replace: true });
@@ -32,76 +25,96 @@ export default function AppShell() {
     navigate("/login", { replace: true });
   }
 
-  const initials = name ? name.charAt(0).toUpperCase() : "U";
+  const initials = name ? name.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2) : "U";
 
   return (
-    <div className="bg-slate-50 font-body text-on-surface flex min-h-screen">
-      {/* Sidebar */}
-      <aside className="hidden lg:flex print:hidden flex-col h-screen sticky left-0 top-0 w-56 bg-white border-r border-slate-100 z-40 flex-shrink-0">
-        <div className="px-4 py-5 border-b border-slate-100">
-          <div className="text-base font-black text-slate-900 uppercase tracking-widest font-headline">
-            Dyna Estate
+    <div className="flex min-h-screen bg-slate-50 font-body">
+
+      {/* ── Sidebar ── */}
+      <aside className={[
+        "fixed inset-y-0 left-0 z-30 w-60 flex flex-col transition-transform duration-300",
+        "bg-white border-r border-slate-200",
+        mobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
+      ].join(" ")}>
+
+        {/* Brand */}
+        <div className="flex items-center gap-2.5 px-5 py-5 border-b border-slate-100">
+          <div className="w-8 h-8 rounded-xl bg-teal-600 flex items-center justify-center flex-shrink-0"
+            style={{ boxShadow: "0 4px 12px rgba(13,148,136,0.25)" }}>
+            <span className="material-symbols-outlined text-white" style={{ fontSize: 17 }}>domain</span>
           </div>
-          <div className="text-xs text-slate-400 mt-0.5">Customer Portal</div>
+          <div>
+            <p className="font-headline font-bold text-sm text-slate-900 leading-tight">Dyna Estate</p>
+            <p className="text-[10px] font-semibold text-slate-400 leading-tight tracking-wider uppercase">Customer Portal</p>
+          </div>
         </div>
 
-        <nav className="flex-1 p-3 flex flex-col gap-0.5">
-          <NavItem to="/dashboard" icon="dashboard">Dashboard</NavItem>
-          <NavItem to="/properties" icon="apartment">Properties</NavItem>
-          <NavItem to="/site-visits" icon="calendar_today">Site Visits</NavItem>
-          <NavItem to="/invoices" icon="receipt_long">Invoices</NavItem>
+        {/* Nav */}
+        <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-0.5">
+          <p className="px-2 pb-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">Menu</p>
+          {NAV.map(({ to, icon, label }) => (
+            <NavLink key={to} to={to}
+              className={({ isActive }) => [
+                "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150",
+                isActive
+                  ? "bg-teal-50 text-teal-700 font-semibold"
+                  : "text-slate-500 hover:bg-slate-50 hover:text-slate-700"
+              ].join(" ")}
+            >
+              {({ isActive }) => (
+                <>
+                  <span className="material-symbols-outlined flex-shrink-0"
+                    style={{ fontSize: 19, color: isActive ? "#0f766e" : undefined }}>
+                    {icon}
+                  </span>
+                  {label}
+                </>
+              )}
+            </NavLink>
+          ))}
         </nav>
 
-        <div className="p-3 border-t border-slate-100">
-          <div className="flex items-center gap-3 px-3 py-2 mb-1">
-            <div className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-xs font-black font-headline flex-shrink-0">
-              {initials}
+        {/* User */}
+        <div className="px-3 py-4 border-t border-slate-100 space-y-1">
+          <div className="flex items-center gap-3 px-3 py-2.5">
+            <div className="w-7 h-7 rounded-full bg-teal-50 flex items-center justify-center flex-shrink-0">
+              <span className="text-xs font-bold text-teal-700">{initials}</span>
             </div>
-            <div className="min-w-0">
-              <p className="text-xs font-semibold text-slate-700 truncate">{name}</p>
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-semibold text-slate-800 truncate">{name}</p>
+              <p className="text-[11px] text-slate-400 truncate">{email}</p>
             </div>
           </div>
-          <button
-            className="flex items-center gap-3 text-slate-400 w-full px-3 py-2 hover:bg-slate-50 rounded-lg transition-all text-sm"
-            onClick={handleLogout}
-          >
-            <span className="material-symbols-outlined text-[18px]">logout</span>
-            <span>Log out</span>
+          <button onClick={handleLogout}
+            className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-sm text-rose-500 hover:bg-rose-50 transition-colors">
+            <span className="material-symbols-outlined" style={{ fontSize: 17 }}>logout</span>
+            Sign out
           </button>
         </div>
       </aside>
 
-      {/* Main column */}
-      <div className="flex-1 flex flex-col min-w-0">
-        {/* Top bar */}
-        <header className="print:hidden sticky top-0 flex justify-between items-center px-6 h-14 bg-white/90 backdrop-blur-md z-50 border-b border-slate-100">
-          <span className="lg:hidden text-base font-black tracking-widest text-slate-900 font-headline uppercase">
-            Dyna Estate
-          </span>
-          {/* Mobile nav */}
-          <nav className="lg:hidden flex items-center gap-1 overflow-x-auto">
-            <NavLink to="/dashboard" className={({ isActive }) => `px-3 py-1.5 rounded text-xs font-semibold whitespace-nowrap transition-colors ${isActive ? "bg-slate-100 text-slate-900" : "text-slate-500"}`}>Dashboard</NavLink>
-            <NavLink to="/properties" className={({ isActive }) => `px-3 py-1.5 rounded text-xs font-semibold whitespace-nowrap transition-colors ${isActive ? "bg-slate-100 text-slate-900" : "text-slate-500"}`}>Properties</NavLink>
-            <NavLink to="/site-visits" className={({ isActive }) => `px-3 py-1.5 rounded text-xs font-semibold whitespace-nowrap transition-colors ${isActive ? "bg-slate-100 text-slate-900" : "text-slate-500"}`}>Visits</NavLink>
-            <NavLink to="/invoices" className={({ isActive }) => `px-3 py-1.5 rounded text-xs font-semibold whitespace-nowrap transition-colors ${isActive ? "bg-slate-100 text-slate-900" : "text-slate-500"}`}>Invoices</NavLink>
-          </nav>
-          <div className="flex items-center gap-2 ml-auto">
-            <div className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-xs font-black font-headline cursor-pointer">
-              {initials}
+      {/* Mobile overlay */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-20 bg-black/20 md:hidden"
+          onClick={() => setMobileOpen(false)} />
+      )}
+
+      {/* ── Main ── */}
+      <div className="flex-1 flex flex-col md:ml-60">
+        <header className="sticky top-0 z-10 flex items-center justify-between px-4 h-14 bg-white/90 backdrop-blur border-b border-slate-200">
+          <button className="md:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 transition-colors"
+            onClick={() => setMobileOpen(v => !v)} aria-label="Toggle menu">
+            <span className="material-symbols-outlined">{mobileOpen ? "close" : "menu"}</span>
+          </button>
+          <div className="hidden md:block" />
+          <div className="flex items-center gap-2">
+            <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-teal-50 text-teal-700 text-xs font-semibold">
+              <span className="material-symbols-outlined" style={{ fontSize: 14 }}>verified_user</span>
+              Customer
             </div>
-            <button
-              className="lg:hidden text-slate-400 hover:text-slate-700 p-1.5 rounded-lg"
-              onClick={handleLogout}
-              title="Log out"
-            >
-              <span className="material-symbols-outlined text-[18px]">logout</span>
-            </button>
           </div>
         </header>
-
-        <main className="flex-1 min-h-0">
-          <Outlet />
-        </main>
+        <main className="flex-1 overflow-auto"><Outlet /></main>
       </div>
     </div>
   );

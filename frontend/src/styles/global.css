@@ -2,80 +2,226 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ════════════════════════════════════════════════
+   BASE
+════════════════════════════════════════════════ */
 @layer base {
-  * {
-    box-sizing: border-box;
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
   }
 
   body {
-    margin: 0;
-    min-width: 320px;
+    background-color: #f8fafc;
+    color: #0f172a;
     min-height: 100vh;
-    @apply bg-surface font-body text-on-surface antialiased;
   }
 
-  a {
-    color: inherit;
-    text-decoration: none;
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: #f1f5f9; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+  ::selection { background: rgba(13,148,136,0.15); color: #0f172a; }
+}
+
+/* ════════════════════════════════════════════════
+   COMPONENTS — only use @apply with safe structural classes;
+                color values written as plain CSS to avoid
+                Tailwind v3 @apply resolution issues.
+════════════════════════════════════════════════ */
+@layer components {
+
+  /* ── Card ── */
+  .card {
+    background-color: #ffffff;
+    border-radius: 1rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+    transition: all 0.2s;
+  }
+  .card-hover {
+    background-color: #ffffff;
+    border-radius: 1rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+    transition: all 0.2s;
+  }
+  .card-hover:hover {
+    box-shadow: 0 10px 28px rgba(0,0,0,0.10), 0 4px 10px rgba(0,0,0,0.07);
+    transform: translateY(-2px);
   }
 
-  #root {
-    min-height: 100vh;
+  /* ── Input ── */
+  .input-field {
+    display: block;
+    width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    color: #0f172a;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .input-field::placeholder { color: #94a3b8; }
+  .input-field:focus {
+    outline: none;
+    border-color: #0d9488;
+    box-shadow: 0 0 0 3px rgba(13,148,136,0.12);
+  }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #0d9488;
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 0.75rem;
+    padding: 0.625rem 1.25rem;
+    transition: background-color 0.15s, transform 0.1s;
+    box-shadow: 0 4px 16px rgba(13,148,136,0.30);
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary:hover    { background-color: #0f766e; }
+  .btn-primary:active   { transform: scale(0.98); }
+  .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ccfbf1;
+    color: #0f766e;
+    font-weight: 600;
+    border-radius: 0.75rem;
+    padding: 0.625rem 1.25rem;
+    transition: background-color 0.15s, transform 0.1s;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-secondary:hover  { background-color: #99f6e4; }
+  .btn-secondary:active { transform: scale(0.98); }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+    font-weight: 600;
+    border-radius: 0.75rem;
+    padding: 0.625rem 1.25rem;
+    transition: background-color 0.15s, transform 0.1s;
+    cursor: pointer;
+  }
+  .btn-ghost:hover  { background-color: #f1f5f9; }
+  .btn-ghost:active { transform: scale(0.98); }
+
+  .btn-accent {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f97316;
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 0.75rem;
+    padding: 0.625rem 1.25rem;
+    transition: background-color 0.15s, transform 0.1s;
+    box-shadow: 0 4px 16px rgba(249,115,22,0.30);
+    border: none;
+    cursor: pointer;
+  }
+  .btn-accent:hover  { background-color: #ea580c; }
+  .btn-accent:active { transform: scale(0.98); }
+
+  /* ── Badges — plain CSS, no @apply for colors ── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.125rem 0.625rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .badge-teal    { background-color: #ccfbf1; color: #0f766e; }
+  .badge-orange  { background-color: #ffedd5; color: #c2410c; }
+  .badge-sky     { background-color: #e0f2fe; color: #0369a1; }
+  .badge-emerald { background-color: #d1fae5; color: #065f46; }
+  .badge-amber   { background-color: #fef3c7; color: #92400e; }
+  .badge-rose    { background-color: #ffe4e6; color: #be123c; }
+
+  /* ── Eyebrow label ── */
+  .eyebrow {
+    display: block;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #0d9488;
+  }
+
+  /* ── Stat card ── */
+  .stat-card {
+    background-color: #ffffff;
+    border-radius: 1rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1.25rem;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.2s;
+  }
+
+  /* ── Alerts ── */
+  .alert-success {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    background-color: #d1fae5;
+    color: #065f46;
+  }
+  .alert-error {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    background-color: #ffe4e6;
+    color: #be123c;
   }
 }
 
+/* ════════════════════════════════════════════════
+   PRINT
+════════════════════════════════════════════════ */
 @media print {
-  @page {
-    size: A4 portrait;
-    margin: 16mm 14mm;
-  }
+  @page { size: A4 portrait; margin: 0; }
 
+  body { margin: 0; background: white !important; }
+
+  /* Preserve background colours (teal header/footer bands) */
   * {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
-  }
-
-  body {
-    background: #ffffff !important;
-  }
-
-  /* Invoice article fills full print width */
-  #invoice-print-root {
-    width: 100% !important;
-    max-width: 100% !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-
-  /* Keep article on one page if possible; allow break after header */
-  article {
-    break-inside: avoid-page;
-  }
-
-  .invoice-line-items {
-    break-inside: auto;
-  }
-
-  .invoice-line-items > * {
-    break-inside: avoid;
+    color-adjust: exact !important;
   }
 }
-
-@layer utilities {
-  .material-symbols-outlined {
-    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-    font-family: 'Material Symbols Outlined';
-    font-size: 24px;
-    line-height: 1;
-    letter-spacing: normal;
-    text-transform: none;
-    display: inline-block;
-    white-space: nowrap;
-    word-wrap: normal;
-    direction: ltr;
-    -webkit-font-smoothing: antialiased;
-    font-feature-settings: 'liga';
-    user-select: none;
-  }
-}
-

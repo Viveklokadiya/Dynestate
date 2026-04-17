@@ -6,6 +6,7 @@ import InvoiceDetailPage from "./pages/InvoiceDetailPage.jsx";
 import InvoicesPage from "./pages/InvoicesPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import MySiteVisitsPage from "./pages/MySiteVisitsPage.jsx";
+import ProfilePage from "./pages/ProfilePage.jsx";
 import PropertyDetailsPage from "./pages/PropertyDetailsPage.jsx";
 import PropertyListingsPage from "./pages/PropertyListingsPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
@@ -30,7 +31,8 @@ const router = createBrowserRouter([
       { path: "/site-visits", element: <MySiteVisitsPage /> },
       { path: "/site-visits/book", element: <BookSiteVisitPage /> },
       { path: "/invoices", element: <InvoicesPage /> },
-      { path: "/invoices/:dealId", element: <InvoiceDetailPage /> }
+      { path: "/invoices/:dealId", element: <InvoiceDetailPage /> },
+      { path: "/profile", element: <ProfilePage /> }
     ]
   }
 ]);

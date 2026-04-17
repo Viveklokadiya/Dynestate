@@ -4,10 +4,17 @@ import { dataverseRequest, extractCollection } from "./dataverseClient.js";
 
 const CONTACT_ENTITY_SET = "contacts";
 const CONTACT_FIELDS = Object.freeze({
-  id: "contactid",
-  fullName: "fullname",
-  email: "emailaddress1",
-  passHash: "dyn_passhash"
+  id:                "contactid",
+  fullName:          "fullname",
+  firstName:         "firstname",
+  lastName:          "lastname",
+  email:             "emailaddress1",
+  passHash:          "dyn_passhash",
+  mobile:            "mobilephone",
+  clientType:        "dyn_clienttype",
+  preferredLocation: "dyn_preferredlocation",
+  budgetMin:         "dyn_budgetmin",
+  budgetMax:         "dyn_budgetmax",
 });
 
 export async function getContactByEmail(email) {
@@ -15,9 +22,16 @@ export async function getContactByEmail(email) {
     throw new HttpError(401, "User email is required to resolve a Dataverse contact.");
   }
 
+  const select = [
+    CONTACT_FIELDS.id, CONTACT_FIELDS.fullName, CONTACT_FIELDS.firstName,
+    CONTACT_FIELDS.lastName, CONTACT_FIELDS.email, CONTACT_FIELDS.mobile,
+    CONTACT_FIELDS.clientType, CONTACT_FIELDS.preferredLocation,
+    CONTACT_FIELDS.budgetMin, CONTACT_FIELDS.budgetMax
+  ].join(",");
+
   const response = await dataverseRequest(CONTACT_ENTITY_SET, {
     query: {
-      $select: `${CONTACT_FIELDS.id},${CONTACT_FIELDS.fullName},${CONTACT_FIELDS.email}`,
+      $select: select,
       $filter: `${CONTACT_FIELDS.email} eq '${escapeODataString(email)}'`,
       $top: "1"
     }
@@ -30,9 +44,16 @@ export async function getContactByEmail(email) {
   }
 
   return {
-    id: contact[CONTACT_FIELDS.id],
-    fullName: contact[CONTACT_FIELDS.fullName],
-    email: contact[CONTACT_FIELDS.email]
+    id:                contact[CONTACT_FIELDS.id]                || null,
+    fullName:          contact[CONTACT_FIELDS.fullName]          || null,
+    firstName:         contact[CONTACT_FIELDS.firstName]         || null,
+    lastName:          contact[CONTACT_FIELDS.lastName]          || null,
+    email:             contact[CONTACT_FIELDS.email]             || null,
+    mobile:            contact[CONTACT_FIELDS.mobile]            || null,
+    clientType:        contact[CONTACT_FIELDS.clientType]        || null,
+    preferredLocation: contact[CONTACT_FIELDS.preferredLocation] || null,
+    budgetMin:         contact[CONTACT_FIELDS.budgetMin]         || null,
+    budgetMax:         contact[CONTACT_FIELDS.budgetMax]         || null,
   };
 }
 

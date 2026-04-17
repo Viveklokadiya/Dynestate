@@ -3,6 +3,7 @@ import authRoutes from "./auth.js";
 import dashboardRoutes from "./dashboard.js";
 import dealsRoutes from "./deals.js";
 import invoicesRoutes from "./invoices.js";
+import profileRoutes from "./profile.js";
 import propertyRoutes from "./properties.js";
 import siteVisitRoutes from "./siteVisits.js";
 
@@ -15,6 +16,7 @@ router.use("/auth", authRoutes);
 router.use("/dashboard", dashboardRoutes);
 router.use("/deals", dealsRoutes);
 router.use("/invoices", invoicesRoutes);
+router.use("/profile", profileRoutes);
 router.use("/properties", propertyRoutes);
 router.use("/my-site-visits", siteVisitRoutes);
 

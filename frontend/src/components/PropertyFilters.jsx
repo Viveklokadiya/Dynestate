@@ -1,101 +1,66 @@
 export default function PropertyFilters({ filters, onChange, onReset }) {
-  function updateField(event) {
-    onChange({
-      ...filters,
-      [event.target.name]: event.target.value
-    });
+  function update(e) {
+    onChange({ ...filters, [e.target.name]: e.target.value });
   }
 
-  const inputCls =
-    "w-full bg-surface-container-low border border-outline-variant rounded-lg px-3 py-2.5 text-on-surface text-sm focus:outline-none focus:ring-2 focus:ring-primary/20";
-  const labelCls = "text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1.5 block";
+  const hasActive = Object.values(filters).some(Boolean);
 
   return (
-    <section className="bg-white rounded-xl border border-outline-variant/30 p-6 mb-2">
-      <div className="mb-5">
-        <p className="text-xs font-bold tracking-widest uppercase text-secondary mb-1">Find a match</p>
-        <h2 className="text-xl font-bold text-primary font-headline">Property Search</h2>
+    <section className="card p-5 mb-2">
+      <div className="flex items-center justify-between mb-4">
+        <div>
+          <p className="eyebrow mb-0.5">Filter</p>
+          <h2 className="font-semibold text-slate-900 text-base">Search Properties</h2>
+        </div>
+        {hasActive && (
+          <button type="button" onClick={onReset}
+            className="text-xs font-semibold text-rose-500 hover:text-rose-600 flex items-center gap-1 transition-colors">
+            <span className="material-symbols-outlined" style={{ fontSize: 14 }}>close</span>
+            Clear all
+          </button>
+        )}
       </div>
 
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         <div className="lg:col-span-2">
-          <label className={labelCls}>Search</label>
-          <input
-            name="search"
-            type="text"
-            placeholder="Name or keyword"
-            value={filters.search}
-            onChange={updateField}
-            className={inputCls}
-          />
+          <label className="block text-xs font-semibold text-slate-500 mb-1.5">Search</label>
+          <div className="relative">
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400" style={{ fontSize: 15 }}>search</span>
+            <input name="search" type="text" placeholder="Name or keyword"
+              value={filters.search} onChange={update} className="input-field pl-9" />
+          </div>
         </div>
 
         <div>
-          <label className={labelCls}>Property Type</label>
-          <input
-            name="propertyType"
-            type="text"
-            placeholder="Apartment, villa…"
-            value={filters.propertyType}
-            onChange={updateField}
-            className={inputCls}
-          />
+          <label className="block text-xs font-semibold text-slate-500 mb-1.5">Property Type</label>
+          <input name="propertyType" type="text" placeholder="Apartment, villa…"
+            value={filters.propertyType} onChange={update} className="input-field" />
         </div>
 
         <div>
-          <label className={labelCls}>Listing Type</label>
-          <select name="listingType" value={filters.listingType} onChange={updateField} className={inputCls}>
-            <option value="">All</option>
-            <option value="Sale">Sale</option>
-            <option value="Rent">Rent</option>
+          <label className="block text-xs font-semibold text-slate-500 mb-1.5">Listing Type</label>
+          <select name="listingType" value={filters.listingType} onChange={update} className="input-field">
+            <option value="">All types</option>
+            <option value="Sale">For Sale</option>
+            <option value="Rent">For Rent</option>
           </select>
         </div>
 
         <div>
-          <label className={labelCls}>Location</label>
-          <input
-            name="location"
-            type="text"
-            placeholder="City or area"
-            value={filters.location}
-            onChange={updateField}
-            className={inputCls}
-          />
+          <label className="block text-xs font-semibold text-slate-500 mb-1.5">Location</label>
+          <input name="location" type="text" placeholder="City or area"
+            value={filters.location} onChange={update} className="input-field" />
         </div>
 
         <div>
-          <label className={labelCls}>Price Range</label>
+          <label className="block text-xs font-semibold text-slate-500 mb-1.5">Price Range</label>
           <div className="flex gap-1">
-            <input
-              name="minPrice"
-              type="number"
-              min="0"
-              placeholder="Min"
-              value={filters.minPrice}
-              onChange={updateField}
-              className={inputCls}
-            />
-            <input
-              name="maxPrice"
-              type="number"
-              min="0"
-              placeholder="Max"
-              value={filters.maxPrice}
-              onChange={updateField}
-              className={inputCls}
-            />
+            <input name="minPrice" type="number" min="0" placeholder="Min"
+              value={filters.minPrice} onChange={update} className="input-field" />
+            <input name="maxPrice" type="number" min="0" placeholder="Max"
+              value={filters.maxPrice} onChange={update} className="input-field" />
           </div>
         </div>
-      </div>
-
-      <div className="flex justify-end mt-4">
-        <button
-          className="border border-outline-variant rounded-lg px-5 py-2 text-sm font-bold text-on-surface hover:bg-surface-container transition-colors"
-          type="button"
-          onClick={onReset}
-        >
-          Clear Filters
-        </button>
       </div>
     </section>
   );

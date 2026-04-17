@@ -5,118 +5,85 @@ import PropertyFilters from "../components/PropertyFilters";
 import { useProperties } from "../hooks/useProperties";
 import { useCreateSiteVisit } from "../hooks/useSiteVisits";
 
-const defaultFilters = {
-  search: "",
-  propertyType: "",
-  listingType: "",
-  location: "",
-  minPrice: "",
-  maxPrice: ""
-};
+const defaultFilters = { search: "", propertyType: "", listingType: "", location: "", minPrice: "", maxPrice: "" };
 
 export default function PropertyListingsPage() {
-  const [filters, setFilters] = useState(defaultFilters);
+  const [filters, setFilters]               = useState(defaultFilters);
   const [selectedProperty, setSelectedProperty] = useState(null);
-  const [message, setMessage] = useState({ text: "", type: "" });
-  const propertiesQuery = useProperties(filters);
+  const [message, setMessage]               = useState({ text: "", type: "" });
+  const propertiesQuery   = useProperties(filters);
   const createSiteVisitMutation = useCreateSiteVisit();
 
   async function handleBooking(payload) {
     try {
       await createSiteVisitMutation.mutateAsync(payload);
       setSelectedProperty(null);
-      setMessage({
-        text: "Site visit requested successfully. Track it under My Site Visits.",
-        type: "success"
-      });
-    } catch (error) {
-      setMessage({ text: error.message, type: "error" });
+      setMessage({ text: "Site visit requested! Track it under My Site Visits.", type: "success" });
+    } catch (err) {
+      setMessage({ text: err.message, type: "error" });
     }
   }
 
   return (
-    <div className="p-6 md:p-8 max-w-5xl mx-auto space-y-5">
-      {/* Page header */}
+    <div className="p-6 md:p-8 max-w-5xl mx-auto space-y-5 animate-fade-up">
+      {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold text-slate-900 font-headline">Properties</h1>
-        <p className="text-slate-400 text-sm mt-1">Browse available listings and book a site visit.</p>
+        <p className="eyebrow mb-1">Listings</p>
+        <h1 className="font-bold text-2xl text-slate-900">Properties</h1>
+        <p className="text-slate-500 text-sm mt-1">Browse available listings and book a site visit.</p>
       </div>
 
-      {/* Filters */}
-      <PropertyFilters
-        filters={filters}
-        onChange={setFilters}
-        onReset={() => setFilters(defaultFilters)}
-      />
+      <PropertyFilters filters={filters} onChange={setFilters} onReset={() => setFilters(defaultFilters)} />
 
-      {/* Flash message */}
-      {message.text ? (
-        <div
-          className={`flex items-center gap-2 rounded-lg px-4 py-3 text-sm font-medium ${
-            message.type === "success"
-              ? "bg-secondary/10 text-secondary"
-              : "bg-error-container text-on-error-container"
-          }`}
-        >
+      {message.text && (
+        <div className={message.type === "success" ? "alert-success" : "alert-error"}>
           <span className="material-symbols-outlined text-base shrink-0">
             {message.type === "success" ? "check_circle" : "error"}
           </span>
           {message.text}
         </div>
-      ) : null}
+      )}
 
-      {/* Loading */}
-      {propertiesQuery.isLoading ? (
-        <div className="bg-white rounded-xl border border-outline-variant/30 p-12 text-center text-on-surface-variant">
-          <span className="material-symbols-outlined text-4xl mb-3 block animate-pulse">apartment</span>
-          Loading available properties…
+      {propertiesQuery.isLoading && (
+        <div className="card p-12 text-center text-slate-400">
+          <span className="material-symbols-outlined text-4xl mb-2 block animate-pulse">apartment</span>
+          Loading properties…
         </div>
-      ) : null}
+      )}
 
-      {/* Error */}
-      {propertiesQuery.isError ? (
-        <div className="flex items-center gap-2 bg-error-container text-on-error-container rounded-xl px-5 py-4 text-sm font-medium">
+      {propertiesQuery.isError && (
+        <div className="alert-error">
           <span className="material-symbols-outlined text-base shrink-0">error</span>
           {propertiesQuery.error.message}
         </div>
-      ) : null}
+      )}
 
-      {/* Results */}
-      {propertiesQuery.isSuccess ? (
+      {propertiesQuery.isSuccess && (
         <section className="space-y-4">
           <div className="flex items-center justify-between">
-            <div>
-              <p className="text-xs font-bold tracking-widest uppercase text-secondary mb-0.5">Available now</p>
-              <h2 className="text-xl font-bold text-on-surface font-headline">All Properties</h2>
-            </div>
-            <span className="text-sm text-on-surface-variant font-medium">
+            <h2 className="font-semibold text-slate-900">All Properties</h2>
+            <span className="text-sm text-slate-400 font-medium">
               {propertiesQuery.data.length} result{propertiesQuery.data.length !== 1 ? "s" : ""}
             </span>
           </div>
 
           {propertiesQuery.data.length === 0 ? (
-            <div className="bg-white rounded-xl border border-outline-variant/30 p-12 text-center">
-              <span className="material-symbols-outlined text-4xl text-on-surface-variant/40 mb-3 block">
-                search_off
-              </span>
-              <p className="text-on-surface-variant font-medium">No properties matched your filters.</p>
-              <button
-                className="mt-4 text-sm font-bold text-primary hover:underline underline-offset-4"
-                type="button"
-                onClick={() => setFilters(defaultFilters)}
-              >
-                Clear all filters
+            <div className="card p-12 text-center">
+              <span className="material-symbols-outlined text-4xl text-slate-300 mb-2 block">search_off</span>
+              <p className="text-slate-500 font-medium">No properties matched your filters.</p>
+              <button className="btn-ghost mt-4 text-sm px-4 py-2" onClick={() => setFilters(defaultFilters)}>
+                Clear filters
               </button>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-              {propertiesQuery.data.map((property) => (
-                <PropertyCard key={property.id} property={property} onBook={setSelectedProperty} />
+              {propertiesQuery.data.map((p) => (
+                <PropertyCard key={p.id} property={p} onBook={setSelectedProperty} />
               ))}
             </div>
           )}
         </section>
-      ) : null}
+      )}
 
       <BookingModal
         property={selectedProperty}
@@ -128,4 +95,3 @@ export default function PropertyListingsPage() {
     </div>
   );
 }
-
