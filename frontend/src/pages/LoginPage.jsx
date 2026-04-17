@@ -98,7 +98,7 @@ export default function LoginPage() {
           <header className="mb-10">
             <h2 className="text-primary font-headline text-3xl font-extrabold mb-2">Welcome Back</h2>
             <p className="text-on-surface-variant text-base">
-              Sign in to your premium portal to manage your properties.
+              Sign in to your Customer portal to manage your properties.
             </p>
           </header>
 

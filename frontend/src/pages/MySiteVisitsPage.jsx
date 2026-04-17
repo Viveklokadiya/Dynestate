@@ -222,7 +222,7 @@ export default function MySiteVisitsPage() {
             Need a Private Jet or Chauffeur?
           </h3>
           <p className="text-on-surface-variant text-sm leading-relaxed max-w-lg">
-            Our premium concierge service can arrange high-end transport to any property visit across the globe.
+            Our Customer concierge service can arrange high-end transport to any property visit across the globe.
             Just ask your agent.
           </p>
         </div>

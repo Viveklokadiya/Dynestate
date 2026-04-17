@@ -57,7 +57,7 @@ export default function AppShell() {
           <div className="text-lg font-black text-slate-900 uppercase tracking-widest font-headline">
             Dyna Estate
           </div>
-          <div className="text-xs font-medium text-slate-500 tracking-wider mt-1">Premium Portal</div>
+          <div className="text-xs font-medium text-slate-500 tracking-wider mt-1">Customer Portal</div>
         </div>
 
         <nav className="flex-1 flex flex-col gap-1">
