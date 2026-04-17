@@ -2,7 +2,6 @@ import { Navigate, RouterProvider, createBrowserRouter } from "react-router-dom"
 import AppShell from "./components/AppShell.jsx";
 import BookSiteVisitPage from "./pages/BookSiteVisitPage.jsx";
 import DashboardPage from "./pages/DashboardPage.jsx";
-import DealsPage from "./pages/DealsPage.jsx";
 import InvoiceDetailPage from "./pages/InvoiceDetailPage.jsx";
 import InvoicesPage from "./pages/InvoicesPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
@@ -26,7 +25,6 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <Navigate to="/dashboard" replace /> },
       { path: "/dashboard", element: <DashboardPage /> },
-      { path: "/deals", element: <DealsPage /> },
       { path: "/properties", element: <PropertyListingsPage /> },
       { path: "/properties/:id", element: <PropertyDetailsPage /> },
       { path: "/site-visits", element: <MySiteVisitsPage /> },

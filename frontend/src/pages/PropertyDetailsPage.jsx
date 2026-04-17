@@ -43,11 +43,11 @@ export default function PropertyDetailsPage() {
   const property = propertyQuery.data;
 
   return (
-    <div className="space-y-6">
+    <div className="p-6 md:p-8 max-w-4xl mx-auto space-y-5">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-sm text-on-surface-variant">
-        <Link to="/properties" className="hover:text-primary transition-colors font-medium">
-          Marketplace
+      <div className="flex items-center gap-2 text-sm text-slate-400">
+        <Link to="/properties" className="hover:text-slate-700 transition-colors">
+          Properties
         </Link>
         <span className="material-symbols-outlined text-sm">chevron_right</span>
         <span className="text-on-surface font-semibold truncate">{property.name}</span>

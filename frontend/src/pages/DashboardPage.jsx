@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useSiteVisits } from "../hooks/useSiteVisits";
+import { useInvoices } from "../hooks/useInvoices";
 import { formatDateTime } from "../services/formatters";
 
 function toDisplayName(email) {
@@ -11,228 +12,139 @@ function toDisplayName(email) {
     .join(" ");
 }
 
+function StatCard({ icon, label, value, sub }) {
+  return (
+    <div className="bg-white rounded-xl p-5 border border-slate-100 flex items-start gap-4">
+      <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center flex-shrink-0">
+        <span className="material-symbols-outlined text-slate-500 text-[20px]">{icon}</span>
+      </div>
+      <div>
+        <p className="text-xs text-slate-400 font-medium uppercase tracking-wide">{label}</p>
+        <p className="text-2xl font-bold text-slate-900 font-headline mt-0.5">{value}</p>
+        {sub && <p className="text-xs text-slate-400 mt-0.5">{sub}</p>}
+      </div>
+    </div>
+  );
+}
+
 export default function DashboardPage() {
   const navigate = useNavigate();
   const email = localStorage.getItem("portalUserEmail") || "";
-  const displayName = toDisplayName(email);
+  const storedName = localStorage.getItem("portalUserName");
+  const displayName = storedName || toDisplayName(email);
 
   const siteVisitsQuery = useSiteVisits();
+  const invoicesQuery = useInvoices();
+
   const visits = siteVisitsQuery.data || [];
   const upcomingVisits = visits.filter((v) => v.category === "upcoming");
   const nextVisit = upcomingVisits[0] ?? null;
 
+  const invoiceData = invoicesQuery.data ?? { summary: { totalOutstanding: 0 }, invoices: [] };
+  const pendingInvoices = invoiceData.invoices.filter((i) => i.status === "pending" || i.status === "overdue").length;
+
   return (
-    <div className="pb-12 px-6 md:px-12 max-w-7xl mx-auto w-full pt-10">
-      {/* ── Hero ── */}
-      <section className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <div>
-          <span className="text-xs font-bold tracking-[0.2em] text-on-secondary-container bg-secondary-container px-3 py-1 rounded-full uppercase mb-4 inline-block">
-            Client Overview
-          </span>
-          <h1 className="text-4xl md:text-5xl font-extrabold text-primary font-headline tracking-tight leading-none mb-3">
-            Welcome back, {displayName}.
-          </h1>
-          <p className="text-on-surface-variant text-lg max-w-xl leading-relaxed">
-            Your real estate portfolio has been updated. Here is your current standing.
-          </p>
-        </div>
-        <button
-          className="bg-primary text-white px-6 py-3 rounded-lg font-bold font-headline text-sm tracking-wide transition-transform active:scale-95 shadow-lg whitespace-nowrap hover:opacity-90"
-          onClick={() => navigate("/site-visits/book")}
-        >
-          Book a Site Visit
-        </button>
-      </section>
+    <div className="p-6 md:p-8 max-w-4xl mx-auto">
+      {/* Header */}
+      <div className="mb-8">
+        <h1 className="text-2xl font-bold text-slate-900 font-headline">
+          Welcome back, {displayName}
+        </h1>
+        <p className="text-slate-400 text-sm mt-1">Here's a summary of your account.</p>
+      </div>
 
-      {/* ── Stats bento grid ── */}
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-        {/* Active Deals */}
-        <div className="bg-surface-container-lowest p-8 rounded-xl flex flex-col justify-between hover:bg-white hover:ring-1 hover:ring-outline-variant/20 transition-all shadow-sm">
-          <div>
-            <span className="material-symbols-outlined text-secondary mb-4 block" style={{ fontSize: "30px" }}>
-              handshake
-            </span>
-            <p className="text-sm font-bold text-on-surface-variant tracking-wider uppercase">Active Deals</p>
-          </div>
-          <div className="mt-8">
-            <h2 className="text-5xl font-black text-primary font-headline">00</h2>
-            <p className="text-sm text-secondary font-semibold mt-2 flex items-center gap-1">
-              <span className="material-symbols-outlined" style={{ fontSize: "14px" }}>info</span>
-              No active deals yet
-            </p>
-          </div>
-        </div>
+      {/* Stats */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+        <StatCard
+          icon="calendar_today"
+          label="Upcoming Visits"
+          value={String(upcomingVisits.length).padStart(2, "0")}
+          sub={nextVisit ? `Next: ${formatDateTime(nextVisit.visitDateTime)}` : "None scheduled"}
+        />
+        <StatCard
+          icon="receipt_long"
+          label="Pending Invoices"
+          value={String(pendingInvoices).padStart(2, "0")}
+          sub={pendingInvoices > 0 ? "Requires attention" : "All clear"}
+        />
+        <StatCard
+          icon="apartment"
+          label="Properties"
+          value="Browse"
+          sub="View available listings"
+        />
+      </div>
 
-        {/* Upcoming Visits */}
-        <div className="bg-surface-container-lowest p-8 rounded-xl flex flex-col justify-between hover:bg-white hover:ring-1 hover:ring-outline-variant/20 transition-all shadow-sm">
-          <div>
-            <span
-              className="material-symbols-outlined mb-4 block"
-              style={{ fontSize: "30px", color: "#e9c176" }}
-            >
-              event_available
-            </span>
-            <p className="text-sm font-bold text-on-surface-variant tracking-wider uppercase">Upcoming Visits</p>
-          </div>
-          <div className="mt-8">
-            <h2 className="text-5xl font-black text-primary font-headline">
-              {String(upcomingVisits.length).padStart(2, "0")}
-            </h2>
-            <p className="text-sm text-on-surface-variant font-medium mt-2">
-              {nextVisit ? `Next: ${formatDateTime(nextVisit.visitDateTime)}` : "No upcoming visits"}
-            </p>
-          </div>
+      {/* Upcoming visits */}
+      <div className="bg-white rounded-xl border border-slate-100 overflow-hidden">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+          <h2 className="font-semibold text-slate-800 text-sm">Upcoming Site Visits</h2>
+          <button
+            className="text-xs font-semibold text-secondary hover:underline"
+            onClick={() => navigate("/site-visits")}
+          >
+            View all
+          </button>
         </div>
 
-        {/* Total Paid Invoices – dark card */}
-        <div className="bg-primary text-white p-8 rounded-xl flex flex-col justify-between relative overflow-hidden shadow-sm">
-          <div className="relative z-10">
-            <span
-              className="material-symbols-outlined mb-4 block"
-              style={{ fontSize: "30px", color: "#b4c6f4" }}
-            >
-              account_balance_wallet
-            </span>
-            <p className="text-sm font-bold tracking-wider uppercase" style={{ color: "#d9e2ff" }}>
-              Total Paid Invoices
-            </p>
-          </div>
-          <div className="mt-8 relative z-10">
-            <h2 className="text-4xl font-black font-headline tracking-tight">$0.00</h2>
-            <div className="mt-4 h-1 w-full bg-primary-container rounded-full overflow-hidden">
-              <div className="bg-secondary h-full w-0" />
-            </div>
-          </div>
-          <div className="absolute -right-12 -bottom-12 w-48 h-48 bg-primary-container rounded-full blur-3xl opacity-50" />
-        </div>
-      </section>
-
-      {/* ── Content + sidebar ── */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-        {/* Upcoming visits list */}
-        <div className="lg:col-span-2 space-y-6">
-          <div className="flex items-center justify-between">
-            <h3 className="text-2xl font-bold text-primary font-headline">Upcoming Site Visits</h3>
+        {siteVisitsQuery.isLoading ? (
+          <div className="p-8 text-center text-sm text-slate-400">Loading…</div>
+        ) : upcomingVisits.length === 0 ? (
+          <div className="p-8 text-center">
+            <p className="text-sm text-slate-400 mb-3">No upcoming visits scheduled.</p>
             <button
-              className="text-sm font-bold text-secondary border-b border-secondary/30 hover:border-secondary transition-all"
-              onClick={() => navigate("/site-visits")}
+              className="text-xs font-semibold text-primary border border-slate-200 rounded-lg px-4 py-2 hover:bg-slate-50 transition-colors"
+              onClick={() => navigate("/site-visits/book")}
             >
-              View All Visits
+              Book a site visit
             </button>
           </div>
-
-          {siteVisitsQuery.isLoading ? (
-            <div className="bg-surface-container-lowest rounded-xl p-8 text-on-surface-variant">
-              Loading visits…
-            </div>
-          ) : upcomingVisits.length === 0 ? (
-            <div className="bg-surface-container-lowest rounded-xl p-8">
-              <p className="text-on-surface-variant mb-3">No upcoming visits scheduled.</p>
-              <button
-                className="bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold hover:opacity-90"
-                onClick={() => navigate("/site-visits/book")}
-              >
-                Book a Visit →
-              </button>
-            </div>
-          ) : (
-            upcomingVisits.slice(0, 2).map((visit) => (
-              <div
-                key={visit.id}
-                className="group bg-surface-container-low rounded-xl p-6 transition-all hover:bg-white hover:shadow-xl hover:shadow-primary/5"
-              >
-                <div className="flex justify-between items-start mb-2">
-                  <h4 className="text-xl font-bold text-primary font-headline">
-                    {visit.propertyName || "Property Visit"}
-                  </h4>
-                  <span className="text-xs font-bold tracking-widest bg-secondary-container text-on-secondary-fixed-variant px-3 py-1 rounded">
+        ) : (
+          <div className="divide-y divide-slate-50">
+            {upcomingVisits.slice(0, 3).map((visit) => (
+              <div key={visit.id} className="flex items-center justify-between px-5 py-4 hover:bg-slate-50 transition-colors">
+                <div>
+                  <p className="text-sm font-semibold text-slate-800">{visit.propertyName || "Property Visit"}</p>
+                  <p className="text-xs text-slate-400 mt-0.5">{formatDateTime(visit.visitDateTime)}</p>
+                </div>
+                <div className="flex items-center gap-3">
+                  {visit.assignedAgentName && (
+                    <p className="text-xs text-slate-400 hidden sm:block">{visit.assignedAgentName}</p>
+                  )}
+                  <span className="text-xs bg-secondary/10 text-secondary px-2 py-1 rounded font-medium capitalize">
                     {visit.status}
                   </span>
                 </div>
-                <p className="text-on-surface-variant text-sm mb-4">{formatDateTime(visit.visitDateTime)}</p>
-                <div className="flex items-center gap-4 pt-4 border-t border-outline-variant/20">
-                  <div className="flex items-center gap-1 text-xs text-on-surface-variant font-medium">
-                    <span className="material-symbols-outlined" style={{ fontSize: "16px" }}>person</span>
-                    {visit.assignedAgentName || "Agent TBD"}
-                  </div>
-                  <button
-                    className="ml-auto text-xs font-bold text-secondary hover:underline"
-                    onClick={() => navigate("/site-visits")}
-                  >
-                    Manage →
-                  </button>
-                </div>
               </div>
-            ))
-          )}
-        </div>
-
-        {/* Right sidebar */}
-        <div className="space-y-6">
-          {/* Market Pulse widget */}
-          <div className="bg-surface-container-lowest rounded-xl p-6 shadow-sm">
-            <h3 className="text-lg font-bold text-primary font-headline mb-4">Market Pulse</h3>
-            <div className="bg-surface-container p-4 rounded-lg">
-              <p className="font-bold text-on-surface text-sm mb-1">Investment Growth</p>
-              <p className="text-on-surface-variant text-xs leading-relaxed">
-                Your residential assets are outperforming the local market average by 1.8%.
-              </p>
-              <div className="flex items-center gap-3 mt-4">
-                <div
-                  className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0"
-                  style={{ border: "3px solid #3f6653" }}
-                >
-                  <span className="text-xs font-black text-secondary">72%</span>
-                </div>
-                <div>
-                  <p className="text-xs text-on-surface-variant uppercase tracking-wide">ROI Health Score</p>
-                  <p className="font-bold text-secondary text-sm">Excellent</p>
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
+        )}
+      </div>
 
-          {/* Next visit widget */}
-          {nextVisit && (
-            <div className="bg-surface-container-lowest rounded-xl p-6 shadow-sm">
-              <div className="flex items-center gap-2 mb-3">
-                <span className="material-symbols-outlined text-secondary" style={{ fontSize: "18px" }}>
-                  calendar_today
-                </span>
-                <h3 className="font-bold text-on-surface text-sm">Next Visit</h3>
-              </div>
-              <p className="font-bold text-primary font-headline">{nextVisit.propertyName}</p>
-              <p className="text-on-surface-variant text-xs mt-1">{formatDateTime(nextVisit.visitDateTime)}</p>
-              {nextVisit.assignedAgentName && (
-                <p className="text-xs text-on-surface-variant mt-1">Agent: {nextVisit.assignedAgentName}</p>
-              )}
-              <button
-                className="mt-4 w-full border border-outline-variant rounded-lg py-2 text-sm font-medium text-on-surface hover:bg-surface-container transition-colors"
-                onClick={() => navigate("/site-visits")}
-              >
-                Manage Visit
-              </button>
-            </div>
-          )}
-
-          {/* Portfolio suggestion */}
-          <div className="bg-primary-container rounded-xl p-6">
-            <p className="font-bold text-sm mb-2" style={{ color: "#7687b2" }}>
-              Portfolio Suggestion
-            </p>
-            <p className="text-xs leading-relaxed mb-4" style={{ color: "#7687b277" }}>
-              Explore curated properties matching your investment profile.
-            </p>
-            <button
-              className="flex items-center gap-1 font-bold text-sm"
-              style={{ color: "#e9c176" }}
-              onClick={() => navigate("/properties")}
-            >
-              View Opportunities
-              <span className="material-symbols-outlined" style={{ fontSize: "16px" }}>arrow_forward</span>
-            </button>
+      {/* Quick actions */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+        <button
+          className="flex items-center gap-3 bg-white border border-slate-100 rounded-xl p-4 hover:border-slate-200 hover:shadow-sm transition-all text-left"
+          onClick={() => navigate("/properties")}
+        >
+          <span className="material-symbols-outlined text-slate-400">apartment</span>
+          <div>
+            <p className="text-sm font-semibold text-slate-800">Browse Properties</p>
+            <p className="text-xs text-slate-400">View available listings</p>
           </div>
-        </div>
+          <span className="material-symbols-outlined text-slate-300 ml-auto text-[18px]">chevron_right</span>
+        </button>
+        <button
+          className="flex items-center gap-3 bg-white border border-slate-100 rounded-xl p-4 hover:border-slate-200 hover:shadow-sm transition-all text-left"
+          onClick={() => navigate("/invoices")}
+        >
+          <span className="material-symbols-outlined text-slate-400">receipt_long</span>
+          <div>
+            <p className="text-sm font-semibold text-slate-800">View Invoices</p>
+            <p className="text-xs text-slate-400">Track payments & history</p>
+          </div>
+          <span className="material-symbols-outlined text-slate-300 ml-auto text-[18px]">chevron_right</span>
+        </button>
       </div>
     </div>
   );

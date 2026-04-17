@@ -3,11 +3,6 @@ import { useNavigate } from "react-router-dom";
 import { useProperties } from "../hooks/useProperties";
 import { useCreateSiteVisit } from "../hooks/useSiteVisits";
 
-const TIME_SLOTS = ["09:00 - 11:00", "11:00 - 13:00", "14:00 - 16:00", "16:00 - 18:00"];
-
-function slotToTime(slot) {
-  return slot ? slot.split(" - ")[0] + ":00" : "";
-}
 
 export default function BookSiteVisitPage() {
   const navigate = useNavigate();
@@ -17,7 +12,7 @@ export default function BookSiteVisitPage() {
 
   const [selectedPropertyId, setSelectedPropertyId] = useState("");
   const [preferredDate, setPreferredDate] = useState("");
-  const [selectedSlot, setSelectedSlot] = useState("");
+  const [preferredTime, setPreferredTime] = useState("");
   const [notes, setNotes] = useState("");
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
@@ -25,8 +20,8 @@ export default function BookSiteVisitPage() {
   const selectedProperty = properties.find((p) => p.id === selectedPropertyId) ?? null;
 
   async function handleConfirm() {
-    if (!selectedPropertyId || !preferredDate || !selectedSlot) {
-      setError("Please select a property, date, and time slot.");
+    if (!selectedPropertyId || !preferredDate || !preferredTime) {
+      setError("Please select a property, date, and time.");
       return;
     }
     setError("");
@@ -34,7 +29,7 @@ export default function BookSiteVisitPage() {
       await createSiteVisitMutation.mutateAsync({
         propertyId: selectedPropertyId,
         preferredVisitDate: preferredDate,
-        preferredVisitTime: slotToTime(selectedSlot),
+        preferredVisitTime: preferredTime,
         remarks: notes
       });
       setSuccess(true);
@@ -64,19 +59,11 @@ export default function BookSiteVisitPage() {
   }
 
   return (
-    <div className="pb-12 px-6 md:px-12 max-w-7xl mx-auto w-full pt-10">
+    <div className="p-6 md:p-8 max-w-5xl mx-auto">
       {/* Header */}
-      <div className="mb-10">
-        <span className="text-xs font-bold tracking-[0.2em] text-on-secondary-container uppercase mb-3 block">
-          Service Booking
-        </span>
-        <h1 className="text-4xl md:text-5xl font-extrabold text-primary font-headline tracking-tight mb-3">
-          Book Site Visit
-        </h1>
-        <p className="text-on-surface-variant text-base max-w-lg leading-relaxed">
-          Schedule a personalized walkthrough of your preferred properties. Our concierge will meet you
-          on-site to guide you through every architectural detail.
-        </p>
+      <div className="mb-7">
+        <h1 className="text-2xl font-bold text-slate-900 font-headline">Book a Site Visit</h1>
+        <p className="text-slate-400 text-sm mt-1">Choose a property, pick a date and time, then confirm.</p>
       </div>
 
       {error && (
@@ -169,24 +156,14 @@ export default function BookSiteVisitPage() {
 
               <div>
                 <label className="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2 block">
-                  Preferred Time Slot
+                  Preferred Time
                 </label>
-                <div className="grid grid-cols-2 gap-2">
-                  {TIME_SLOTS.map((slot) => (
-                    <button
-                      key={slot}
-                      type="button"
-                      className={`py-2 px-3 rounded-lg text-sm font-medium border transition-all ${
-                        selectedSlot === slot
-                          ? "bg-secondary text-white border-secondary"
-                          : "border-outline-variant text-on-surface hover:bg-surface-container"
-                      }`}
-                      onClick={() => setSelectedSlot(slot)}
-                    >
-                      {slot}
-                    </button>
-                  ))}
-                </div>
+                <input
+                  type="time"
+                  value={preferredTime}
+                  onChange={(e) => setPreferredTime(e.target.value)}
+                  className="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 text-on-surface text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+                />
               </div>
             </div>
           </div>
@@ -238,7 +215,7 @@ export default function BookSiteVisitPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="material-symbols-outlined" style={{ fontSize: "16px", color: "#b4c6f4" }}>schedule</span>
-                    <p className="text-sm">{selectedSlot || "Not selected"}</p>
+                    <p className="text-sm">{preferredTime || "Not selected"}</p>
                   </div>
                 </div>
               </div>
@@ -268,17 +245,14 @@ export default function BookSiteVisitPage() {
             </p>
           </div>
 
-          {/* Visit protocol */}
-          <div className="bg-surface-container-lowest rounded-xl p-6 shadow-sm">
-            <div className="flex items-center gap-2 mb-3">
-              <span className="material-symbols-outlined text-secondary" style={{ fontSize: "18px" }}>info</span>
-              <p className="font-bold text-on-surface text-sm">Visit Protocol</p>
+          {/* Visit note */}
+          <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
+            <div className="flex items-start gap-2">
+              <span className="material-symbols-outlined text-slate-400 text-[18px] mt-0.5">info</span>
+              <p className="text-xs text-slate-500 leading-relaxed">
+                A confirmation will be sent to you within 1 hour of booking. Please arrive 10 minutes before your scheduled time.
+              </p>
             </div>
-            <p className="text-on-surface-variant text-xs leading-relaxed mb-3">
-              Site visits are curated private events. Please ensure you arrive 10 minutes prior. Safety equipment
-              will be provided if required for under-construction units.
-            </p>
-            <button className="text-secondary text-xs font-bold hover:underline">View Visitor Guidelines</button>
           </div>
         </div>
       </div>

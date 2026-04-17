@@ -35,13 +35,11 @@ export default function PropertyListingsPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="p-6 md:p-8 max-w-5xl mx-auto space-y-5">
       {/* Page header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="text-xs font-bold tracking-widest uppercase text-secondary mb-1">Marketplace</p>
-          <h1 className="text-3xl font-extrabold text-primary font-headline">Property Listings</h1>
-        </div>
+      <div>
+        <h1 className="text-2xl font-bold text-slate-900 font-headline">Properties</h1>
+        <p className="text-slate-400 text-sm mt-1">Browse available listings and book a site visit.</p>
       </div>
 
       {/* Filters */}

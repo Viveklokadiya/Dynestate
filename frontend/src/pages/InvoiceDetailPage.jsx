@@ -26,20 +26,6 @@ function formatDate(value) {
   }).format(date);
 }
 
-function StatusBadge({ status }) {
-  const tone =
-    status === "paid"
-      ? "bg-secondary/10 text-secondary"
-      : status === "overdue"
-        ? "bg-error-container text-on-error-container"
-        : "bg-tertiary-fixed/40 text-primary";
-
-  return (
-    <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${tone}`}>
-      {status}
-    </span>
-  );
-}
 
 export default function InvoiceDetailPage() {
   const { dealId } = useParams();
@@ -78,7 +64,8 @@ export default function InvoiceDetailPage() {
   const invoice = invoiceQuery.data;
 
   return (
-    <div className="pb-12 px-6 md:px-12 max-w-5xl mx-auto w-full pt-10 print:pt-0 print:px-0">
+    <div id="invoice-print-root" className="pb-12 px-6 md:px-12 max-w-4xl mx-auto w-full pt-10 print:pt-0 print:px-0">
+      {/* Actions — hidden on print */}
       <div className="flex items-center justify-between gap-4 mb-8 print:hidden">
         <Link
           to="/invoices"
@@ -92,92 +79,115 @@ export default function InvoiceDetailPage() {
           className="inline-flex items-center gap-2 bg-primary text-white rounded-lg px-5 py-3 text-sm font-bold hover:opacity-90 transition-opacity"
           onClick={() => window.print()}
         >
-          <span className="material-symbols-outlined text-base">print</span>
-          Print PDF
+          <span className="material-symbols-outlined text-base">picture_as_pdf</span>
+          Download PDF
         </button>
       </div>
 
-      <article className="bg-white rounded-2xl border border-outline-variant/20 shadow-sm print:shadow-none print:border-0">
-        <div className="px-8 py-8 border-b border-outline-variant/20">
-          <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
-            <div>
-              <p className="text-xs font-bold tracking-[0.2em] uppercase text-secondary mb-3">
-                Invoice Document
-              </p>
-              <h1 className="text-3xl font-extrabold text-primary font-headline mb-2">
-                {invoice.invoiceNumber}
-              </h1>
-              <p className="text-on-surface-variant text-sm">
-                Generated from deal <span className="font-semibold text-on-surface">{invoice.dealName}</span>
-              </p>
-            </div>
-            <div className="text-left md:text-right">
-              <StatusBadge status={invoice.status} />
-              <p className="mt-4 text-sm text-on-surface-variant">Issue Date: {formatDate(invoice.issueDate)}</p>
-              <p className="text-sm text-on-surface-variant">Due Date: {formatDate(invoice.dueDate)}</p>
-              <p className="text-sm text-on-surface-variant">Paid Date: {formatDate(invoice.paidDate)}</p>
+      {/* ── Invoice document ── */}
+      <article className="bg-white rounded-2xl border border-slate-200 shadow-sm print:shadow-none print:border-0 print:rounded-none">
+
+        {/* Header band */}
+        <div className="bg-[#00081e] rounded-t-2xl print:rounded-none px-8 py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p className="text-xs font-bold tracking-[0.2em] uppercase mb-2" style={{ color: "#e9c176" }}>
+              Dyna Estate
+            </p>
+            <h1 className="text-2xl font-extrabold text-white font-headline leading-tight">
+              {invoice.invoiceNumber}
+            </h1>
+            <p className="text-white/50 text-sm mt-1">
+              Deal: <span className="text-white/80 font-medium">{invoice.dealName}</span>
+            </p>
+          </div>
+          <div className="text-left sm:text-right">
+            <span className="inline-flex rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider bg-[#e9c176]/20 text-[#e9c176]">
+              Paid
+            </span>
+            <div className="mt-3 space-y-1">
+              <p className="text-xs text-white/50">Issue Date: <span className="text-white/80">{formatDate(invoice.issueDate)}</span></p>
+              {invoice.dueDate  && <p className="text-xs text-white/50">Due Date:   <span className="text-white/80">{formatDate(invoice.dueDate)}</span></p>}
+              {invoice.paidDate && <p className="text-xs text-white/50">Paid Date:  <span className="text-white/80">{formatDate(invoice.paidDate)}</span></p>}
             </div>
           </div>
         </div>
 
-        <div className="px-8 py-8 grid grid-cols-1 md:grid-cols-2 gap-8 border-b border-outline-variant/20">
+        {/* Bill To + Deal info */}
+        <div className="px-8 py-7 grid grid-cols-1 sm:grid-cols-2 gap-8 border-b border-slate-100">
           <section>
-            <p className="text-xs font-bold tracking-widest uppercase text-on-surface-variant mb-3">Bill To</p>
-            <p className="font-bold text-on-surface mb-1">Dyna Estate Customer</p>
-            <p className="text-sm text-on-surface-variant">{invoice.customerEmail}</p>
-            <p className="text-sm text-on-surface-variant mt-2">Customer Ref: {invoice.customerId}</p>
+            <p className="text-[10px] font-bold tracking-widest uppercase text-slate-400 mb-3">Bill To</p>
+            <p className="font-bold text-slate-800 mb-0.5">Dyna Estate Customer</p>
+            {invoice.customerEmail && <p className="text-sm text-slate-500">{invoice.customerEmail}</p>}
+            {invoice.customerId   && <p className="text-xs text-slate-400 mt-1.5">Ref: {invoice.customerId}</p>}
           </section>
           <section>
-            <p className="text-xs font-bold tracking-widest uppercase text-on-surface-variant mb-3">Deal Summary</p>
-            <p className="text-sm text-on-surface-variant mb-1">Property / Project</p>
-            <p className="font-bold text-on-surface">{invoice.propertyName}</p>
-            <p className="text-sm text-on-surface-variant mt-4 mb-1">Description</p>
-            <p className="text-sm text-on-surface leading-relaxed">{invoice.description}</p>
+            <p className="text-[10px] font-bold tracking-widest uppercase text-slate-400 mb-3">Property / Project</p>
+            <p className="font-bold text-slate-800 mb-0.5">{invoice.propertyName || "—"}</p>
+            {invoice.description && (
+              <p className="text-sm text-slate-500 leading-relaxed mt-2">{invoice.description}</p>
+            )}
           </section>
         </div>
 
-        <div className="px-8 py-8">
-          <div className="grid grid-cols-12 gap-4 pb-3 border-b border-outline-variant/20 text-xs font-bold text-on-surface-variant uppercase tracking-wider">
+        {/* Line items */}
+        <div className="px-8 py-7">
+          {/* Column headings */}
+          <div className="grid grid-cols-12 gap-4 pb-2.5 border-b border-slate-200 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
             <p className="col-span-6">Description</p>
             <p className="col-span-2 text-right">Qty</p>
             <p className="col-span-2 text-right">Unit Price</p>
             <p className="col-span-2 text-right">Total</p>
           </div>
 
-          <div className="divide-y divide-outline-variant/10">
+          <div className="invoice-line-items divide-y divide-slate-50">
             {invoice.lineItems.map((item) => (
-              <div key={item.id} className="grid grid-cols-12 gap-4 py-4 text-sm">
-                <div className="col-span-6 text-on-surface">
-                  <p className="font-semibold">{item.description}</p>
+              <div key={item.id} className="grid grid-cols-12 gap-4 py-3.5 text-sm">
+                <div className="col-span-6">
+                  <p className="font-semibold text-slate-800">{item.description}</p>
                 </div>
-                <p className="col-span-2 text-right text-on-surface">{item.quantity}</p>
-                <p className="col-span-2 text-right text-on-surface">{formatCurrency(item.unitPrice)}</p>
-                <p className="col-span-2 text-right font-semibold text-on-surface">{formatCurrency(item.total)}</p>
+                <p className="col-span-2 text-right text-slate-600">{item.quantity}</p>
+                <p className="col-span-2 text-right text-slate-600">{formatCurrency(item.unitPrice)}</p>
+                <p className="col-span-2 text-right font-semibold text-slate-800">{formatCurrency(item.total)}</p>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="px-8 py-8 border-t border-outline-variant/20 bg-surface-container-lowest rounded-b-2xl">
-          <div className="ml-auto max-w-sm space-y-3">
-            <div className="flex justify-between text-sm text-on-surface-variant">
-              <span>Subtotal</span>
-              <span>{formatCurrency(invoice.subtotal)}</span>
+        {/* Totals + notes */}
+        <div className="px-8 py-7 border-t border-slate-100 bg-slate-50 rounded-b-2xl print:rounded-none">
+          <div className="flex flex-col sm:flex-row gap-8 justify-between">
+            {/* Notes */}
+            <div className="flex-1">
+              {invoice.notes && (
+                <>
+                  <p className="text-[10px] font-bold tracking-widest uppercase text-slate-400 mb-2">Notes</p>
+                  <p className="text-sm text-slate-500 leading-relaxed max-w-sm">{invoice.notes}</p>
+                </>
+              )}
             </div>
-            <div className="flex justify-between text-sm text-on-surface-variant">
-              <span>Taxes</span>
-              <span>{formatCurrency(invoice.taxes)}</span>
-            </div>
-            <div className="flex justify-between text-lg font-extrabold text-primary font-headline pt-3 border-t border-outline-variant/20">
-              <span>Total</span>
-              <span>{formatCurrency(invoice.total)}</span>
-            </div>
-          </div>
 
-          <div className="mt-8">
-            <p className="text-xs font-bold tracking-widest uppercase text-on-surface-variant mb-2">Notes</p>
-            <p className="text-sm text-on-surface-variant">{invoice.notes}</p>
+            {/* Amount summary */}
+            <div className="w-full sm:w-64 space-y-2">
+              <div className="flex justify-between text-sm text-slate-500">
+                <span>Subtotal</span>
+                <span>{formatCurrency(invoice.subtotal)}</span>
+              </div>
+              <div className="flex justify-between text-sm text-slate-500">
+                <span>Taxes</span>
+                <span>{formatCurrency(invoice.taxes)}</span>
+              </div>
+              <div className="flex justify-between text-base font-extrabold text-[#00081e] font-headline pt-3 border-t border-slate-200">
+                <span>Total</span>
+                <span>{formatCurrency(invoice.total)}</span>
+              </div>
+            </div>
           </div>
+        </div>
+
+        {/* Footer — visible on print */}
+        <div className="hidden print:flex px-8 py-4 border-t border-slate-100 text-[10px] text-slate-400 justify-between">
+          <span>Dyna Estate — Customer Portal</span>
+          <span>Generated {new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</span>
         </div>
       </article>
     </div>

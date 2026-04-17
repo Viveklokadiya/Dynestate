@@ -1,33 +1,18 @@
 import { useEffect } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 
-function SideNavLink({ to, icon, children }) {
+function NavItem({ to, icon, children }) {
   return (
     <NavLink
       to={to}
       className={({ isActive }) =>
         isActive
-          ? "flex items-center gap-3 bg-white text-secondary rounded-lg px-4 py-3 shadow-sm border border-slate-100 transition-all duration-200"
-          : "flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-slate-100 rounded-lg transition-all duration-200"
+          ? "flex items-center gap-3 bg-white text-secondary rounded-lg px-3 py-2.5 shadow-sm border border-slate-100 transition-all"
+          : "flex items-center gap-3 text-slate-500 px-3 py-2.5 hover:bg-white hover:text-slate-700 rounded-lg transition-all"
       }
     >
-      <span className="material-symbols-outlined text-xl">{icon}</span>
-      <span className="font-medium font-body">{children}</span>
-    </NavLink>
-  );
-}
-
-function TopNavLink({ to, children }) {
-  return (
-    <NavLink
-      to={to}
-      className={({ isActive }) =>
-        isActive
-          ? "text-slate-900 font-bold border-b-2 border-secondary pb-1 font-label text-sm tracking-wide"
-          : "text-slate-500 font-medium hover:text-slate-900 transition-colors font-label text-sm tracking-wide"
-      }
-    >
-      {children}
+      <span className="material-symbols-outlined text-[20px]">{icon}</span>
+      <span className="font-medium text-sm font-body">{children}</span>
     </NavLink>
   );
 }
@@ -35,89 +20,86 @@ function TopNavLink({ to, children }) {
 export default function AppShell() {
   const navigate = useNavigate();
   const email = localStorage.getItem("portalUserEmail");
+  const name = localStorage.getItem("portalUserName") || email || "";
 
   useEffect(() => {
-    if (!email) {
-      navigate("/login", { replace: true });
-    }
+    if (!email) navigate("/login", { replace: true });
   }, [email, navigate]);
 
   function handleLogout() {
     localStorage.removeItem("portalUserEmail");
+    localStorage.removeItem("portalUserName");
     navigate("/login", { replace: true });
   }
 
-  const initials = email ? email.charAt(0).toUpperCase() : "U";
+  const initials = name ? name.charAt(0).toUpperCase() : "U";
 
   return (
-    <div className="bg-surface font-body text-on-surface flex min-h-screen">
-      {/* ── Sidebar ── */}
-      <aside className="hidden lg:flex flex-col h-screen sticky left-0 top-0 p-4 gap-2 bg-slate-50 w-64 border-r border-slate-100 z-40 flex-shrink-0">
-        <div className="px-4 py-6 mb-2">
-          <div className="text-lg font-black text-slate-900 uppercase tracking-widest font-headline">
+    <div className="bg-slate-50 font-body text-on-surface flex min-h-screen">
+      {/* Sidebar */}
+      <aside className="hidden lg:flex print:hidden flex-col h-screen sticky left-0 top-0 w-56 bg-white border-r border-slate-100 z-40 flex-shrink-0">
+        <div className="px-4 py-5 border-b border-slate-100">
+          <div className="text-base font-black text-slate-900 uppercase tracking-widest font-headline">
             Dyna Estate
           </div>
-          <div className="text-xs font-medium text-slate-500 tracking-wider mt-1">Customer Portal</div>
+          <div className="text-xs text-slate-400 mt-0.5">Customer Portal</div>
         </div>
 
-        <nav className="flex-1 flex flex-col gap-1">
-          <SideNavLink to="/deals" icon="domain">Portfolio</SideNavLink>
-          <SideNavLink to="/properties" icon="explore">Marketplace</SideNavLink>
-          <SideNavLink to="/site-visits" icon="calendar_today">Site Visits</SideNavLink>
-          <SideNavLink to="/invoices" icon="receipt_long">Financials</SideNavLink>
-          <SideNavLink to="/dashboard" icon="contact_support">Support</SideNavLink>
+        <nav className="flex-1 p-3 flex flex-col gap-0.5">
+          <NavItem to="/dashboard" icon="dashboard">Dashboard</NavItem>
+          <NavItem to="/properties" icon="apartment">Properties</NavItem>
+          <NavItem to="/site-visits" icon="calendar_today">Site Visits</NavItem>
+          <NavItem to="/invoices" icon="receipt_long">Invoices</NavItem>
         </nav>
 
-        <div className="mt-auto pt-4 border-t border-slate-100">
+        <div className="p-3 border-t border-slate-100">
+          <div className="flex items-center gap-3 px-3 py-2 mb-1">
+            <div className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-xs font-black font-headline flex-shrink-0">
+              {initials}
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-slate-700 truncate">{name}</p>
+            </div>
+          </div>
           <button
-            className="w-full bg-primary text-white rounded-lg py-3 px-4 font-bold font-headline text-sm mb-3 transition-transform active:scale-95 flex items-center justify-center gap-2 hover:opacity-90"
-            onClick={() => navigate("/site-visits/book")}
-          >
-            <span className="material-symbols-outlined text-sm">add</span>
-            Book New Visit
-          </button>
-          <button
-            className="flex items-center gap-3 text-slate-500 w-full px-4 py-3 hover:bg-slate-100 rounded-lg transition-all"
+            className="flex items-center gap-3 text-slate-400 w-full px-3 py-2 hover:bg-slate-50 rounded-lg transition-all text-sm"
             onClick={handleLogout}
           >
-            <span className="material-symbols-outlined text-xl">logout</span>
-            <span className="font-medium">Log Out</span>
+            <span className="material-symbols-outlined text-[18px]">logout</span>
+            <span>Log out</span>
           </button>
         </div>
       </aside>
 
-      {/* ── Main column ── */}
+      {/* Main column */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Fixed top nav */}
-        <header className="fixed top-0 left-0 right-0 lg:left-64 flex justify-between items-center px-8 h-16 bg-slate-50/90 backdrop-blur-md z-50 border-b border-slate-100">
-          {/* Mobile brand */}
-          <span className="lg:hidden text-xl font-black tracking-tighter text-slate-900 font-headline">
+        {/* Top bar */}
+        <header className="print:hidden sticky top-0 flex justify-between items-center px-6 h-14 bg-white/90 backdrop-blur-md z-50 border-b border-slate-100">
+          <span className="lg:hidden text-base font-black tracking-widest text-slate-900 font-headline uppercase">
             Dyna Estate
           </span>
-          {/* Desktop nav links */}
-          <nav className="hidden lg:flex items-center gap-6">
-            <TopNavLink to="/dashboard">Dashboard</TopNavLink>
-            <TopNavLink to="/properties">Listings</TopNavLink>
-            <TopNavLink to="/site-visits">Visits</TopNavLink>
-            <TopNavLink to="/invoices">Invoices</TopNavLink>
+          {/* Mobile nav */}
+          <nav className="lg:hidden flex items-center gap-1 overflow-x-auto">
+            <NavLink to="/dashboard" className={({ isActive }) => `px-3 py-1.5 rounded text-xs font-semibold whitespace-nowrap transition-colors ${isActive ? "bg-slate-100 text-slate-900" : "text-slate-500"}`}>Dashboard</NavLink>
+            <NavLink to="/properties" className={({ isActive }) => `px-3 py-1.5 rounded text-xs font-semibold whitespace-nowrap transition-colors ${isActive ? "bg-slate-100 text-slate-900" : "text-slate-500"}`}>Properties</NavLink>
+            <NavLink to="/site-visits" className={({ isActive }) => `px-3 py-1.5 rounded text-xs font-semibold whitespace-nowrap transition-colors ${isActive ? "bg-slate-100 text-slate-900" : "text-slate-500"}`}>Visits</NavLink>
+            <NavLink to="/invoices" className={({ isActive }) => `px-3 py-1.5 rounded text-xs font-semibold whitespace-nowrap transition-colors ${isActive ? "bg-slate-100 text-slate-900" : "text-slate-500"}`}>Invoices</NavLink>
           </nav>
-
-          {/* Right controls */}
-          <div className="flex items-center gap-3">
-            <button className="p-2 text-slate-500 hover:text-secondary transition-colors rounded-lg hover:bg-slate-100">
-              <span className="material-symbols-outlined">notifications</span>
-            </button>
-            <button className="p-2 text-slate-500 hover:text-secondary transition-colors rounded-lg hover:bg-slate-100">
-              <span className="material-symbols-outlined">settings</span>
-            </button>
-            <div className="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center text-sm font-black font-headline cursor-pointer">
+          <div className="flex items-center gap-2 ml-auto">
+            <div className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-xs font-black font-headline cursor-pointer">
               {initials}
             </div>
+            <button
+              className="lg:hidden text-slate-400 hover:text-slate-700 p-1.5 rounded-lg"
+              onClick={handleLogout}
+              title="Log out"
+            >
+              <span className="material-symbols-outlined text-[18px]">logout</span>
+            </button>
           </div>
         </header>
 
-        {/* Page content */}
-        <main className="pt-16 flex-1 min-h-0">
+        <main className="flex-1 min-h-0">
           <Outlet />
         </main>
       </div>
