@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dyna Estate | Customer Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@300;400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#b4c6f4",
+                    "secondary-container": "#beead1",
+                    "inverse-surface": "#2e3132",
+                    "on-secondary-fixed-variant": "#274e3d",
+                    "outline-variant": "#c5c6cf",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#f8f9fa",
+                    "on-background": "#191c1d",
+                    "on-surface-variant": "#44464e",
+                    "primary-fixed": "#d9e2ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#a5833f",
+                    "outline": "#75777f",
+                    "on-primary-fixed-variant": "#34466d",
+                    "on-tertiary-fixed": "#261900",
+                    "error-container": "#ffdad6",
+                    "surface-container": "#edeeef",
+                    "on-secondary-container": "#436b58",
+                    "tertiary-fixed-dim": "#e9c176",
+                    "tertiary-fixed": "#ffdea5",
+                    "primary": "#00081e",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-tint": "#4c5e86",
+                    "on-primary-container": "#7687b2",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#d9dadb",
+                    "secondary-fixed": "#c1ecd4",
+                    "secondary": "#3f6653",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#e7e8e9",
+                    "on-primary-fixed": "#041a3f",
+                    "on-surface": "#191c1d",
+                    "inverse-primary": "#b4c6f4",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#f0f1f2",
+                    "secondary-fixed-dim": "#a5d0b9",
+                    "background": "#f8f9fa",
+                    "surface-bright": "#f8f9fa",
+                    "on-secondary-fixed": "#002114",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-variant": "#e1e3e4",
+                    "tertiary": "#0f0800",
+                    "on-secondary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#5d4201",
+                    "primary-container": "#0a1f44",
+                    "tertiary-container": "#2d1e00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .font-headline { font-family: 'Manrope', sans-serif; }
+        .font-body { font-family: 'Inter', sans-serif; }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface flex min-h-screen">
+<!-- SideNavBar Component -->
+<aside class="hidden lg:flex flex-col h-screen sticky left-0 top-0 p-4 gap-2 bg-slate-50 dark:bg-slate-950 w-64 border-r-0 z-40">
+<div class="px-4 py-6 mb-4">
+<div class="text-lg font-black text-slate-900 dark:text-white uppercase tracking-widest font-headline">Dyna Estate</div>
+<div class="text-xs font-medium text-slate-500 tracking-wider mt-1">Premium Portal</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 bg-white dark:bg-slate-900 text-emerald-800 dark:text-emerald-400 rounded-lg px-4 py-3 shadow-sm border border-slate-100/10 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+<span class="font-medium">Portfolio</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-900/50 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="font-medium">Marketplace</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-900/50 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-medium">Site Visits</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-900/50 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-medium">Financials</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-900/50 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span class="font-medium">Support</span>
+</a>
+</nav>
+<div class="mt-auto pt-4 border-t border-slate-100 dark:border-slate-800">
+<button class="w-full bg-primary text-on-primary rounded-lg py-3 px-4 font-bold text-sm mb-4 transition-transform active:scale-95">
+                Book New Visit
+            </button>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-900/50 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-medium">Log Out</span>
+</a>
+</div>
+</aside>
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar Component -->
+<header class="fixed top-0 w-full flex justify-between items-center px-8 h-16 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-md z-50 transition-all duration-150">
+<div class="flex items-center gap-8">
+<span class="lg:hidden text-xl font-bold tracking-tighter text-slate-900 dark:text-slate-50 font-headline">Dyna Estate</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-900 dark:text-white font-bold border-b-2 border-emerald-800 dark:border-emerald-400 pb-1 font-label text-sm tracking-wide" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-slate-900 transition-colors font-label text-sm tracking-wide" href="#">Listings</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-slate-900 transition-colors font-label text-sm tracking-wide" href="#">Visits</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-slate-900 transition-colors font-label text-sm tracking-wide" href="#">Invoices</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors active:scale-98">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors active:scale-98">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-slate-200 dark:border-slate-800">
+<img alt="User profile" data-alt="professional portrait of a confident male executive in a neutral grey studio setting with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgtP3USybj9Lr38pY2LHFBok7D1wHQ2Md8QoKZwAxvG71H2KM3Wkh-0gcEmRWRgc7r15cGJXZTDa34ukArQRahr68Zq1eqDJENQg-s7HfTI79LVK3C5xRC89BoEK_gU78dglV02zKZKaNx1WbGnt15YvI2JmsexWMAGKXVlHfuNumjSNegUi87QHpN1wvHO24z9HIoij4i_UskhcuI2R2HJhKUM9Kfciq6xsLB12karLYQxMgkAh4RibW0-i6T4vAh2_WqMH3Vex4"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-12 px-6 md:px-12 max-w-7xl mx-auto w-full">
+<!-- Hero Introduction -->
+<section class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<span class="text-sm font-bold tracking-[0.2em] text-on-secondary-container bg-secondary-container px-3 py-1 rounded-full uppercase mb-4 inline-block">Client Overview</span>
+<h1 class="text-4xl md:text-5xl font-extrabold text-primary font-headline tracking-tight leading-none mb-2">Welcome back, Adrian.</h1>
+<p class="text-on-surface-variant text-lg max-w-xl">Your real estate portfolio has seen a 4.2% value increase this quarter. Here is your current standing.</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-primary text-on-primary px-6 py-3 rounded-lg font-bold text-sm tracking-wide transition-transform active:scale-95 shadow-lg shadow-primary/10">
+                        Book a Site Visit
+                    </button>
+</div>
+</section>
+<!-- Summary Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<!-- Active Deals -->
+<div class="bg-surface-container-lowest p-8 rounded-xl flex flex-col justify-between transition-all hover:bg-white hover:ring-1 hover:ring-outline-variant/20">
+<div>
+<span class="material-symbols-outlined text-secondary mb-4 text-3xl" data-icon="handshake">handshake</span>
+<p class="text-sm font-bold text-on-surface-variant tracking-wider uppercase">Active Deals</p>
+</div>
+<div class="mt-8">
+<h2 class="text-5xl font-black text-primary font-headline">04</h2>
+<p class="text-sm text-secondary font-semibold mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="trending_up">trending_up</span> 2 Pending Review
+                        </p>
+</div>
+</div>
+<!-- Upcoming Visits -->
+<div class="bg-surface-container-lowest p-8 rounded-xl flex flex-col justify-between transition-all hover:bg-white hover:ring-1 hover:ring-outline-variant/20">
+<div>
+<span class="material-symbols-outlined text-tertiary-fixed-dim mb-4 text-3xl" data-icon="event_available">event_available</span>
+<p class="text-sm font-bold text-on-surface-variant tracking-wider uppercase">Upcoming Visits</p>
+</div>
+<div class="mt-8">
+<h2 class="text-5xl font-black text-primary font-headline">02</h2>
+<p class="text-sm text-on-surface-variant font-medium mt-2">Next: Tomorrow, 10:00 AM</p>
+</div>
+</div>
+<!-- Total Paid Invoices -->
+<div class="bg-primary text-on-primary p-8 rounded-xl flex flex-col justify-between relative overflow-hidden">
+<div class="relative z-10">
+<span class="material-symbols-outlined text-primary-fixed-dim mb-4 text-3xl" data-icon="account_balance_wallet">account_balance_wallet</span>
+<p class="text-sm font-bold text-primary-fixed tracking-wider uppercase">Total Paid Invoices</p>
+</div>
+<div class="mt-8 relative z-10">
+<h2 class="text-4xl font-black font-headline tracking-tight">$1.42M</h2>
+<div class="mt-4 h-1 w-full bg-primary-container rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[85%]"></div>
+</div>
+</div>
+<!-- Aesthetic Gradient -->
+<div class="absolute -right-12 -bottom-12 w-48 h-48 bg-primary-container rounded-full blur-3xl opacity-50"></div>
+</div>
+</section>
+<!-- Recently Updated Deals & Insights Asymmetric Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+<!-- Recently Updated Deals (Main Content) -->
+<div class="lg:col-span-2 space-y-6">
+<div class="flex items-center justify-between">
+<h3 class="text-2xl font-bold text-primary font-headline">Recently Updated Deals</h3>
+<a class="text-sm font-bold text-secondary border-b border-secondary/20 hover:border-secondary transition-all" href="#">View All Portfolio</a>
+</div>
+<!-- Deal Card 1 -->
+<div class="group bg-surface-container-low rounded-xl p-1 overflow-hidden transition-all hover:bg-white hover:shadow-xl hover:shadow-primary/5">
+<div class="flex flex-col md:flex-row">
+<div class="w-full md:w-64 h-48 overflow-hidden rounded-lg m-1">
+<img alt="Modern villa" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="ultra-modern luxury architectural villa with clean white lines and floor to ceiling windows overlooking a sunset coastline" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0Zk4Nfp41ay8YPtgcwyqgnQNYkjVLCi_JYMynZX67wWKcEYQaLQ5KwF2N6fV8Jz3AiVd1APxyDEfW7luGVFHwgPtA-uanunzOkZyL-3UnGZMeGVbj6pV9fHfIuEl55YwVCLGRoxzl_rkK6CLpAGsvA9xJUgcj4m-ntO8o78cxDHw3DpBgA0B7LNl00aeBGzcXBoJsb2tfSPG2jWGCDOxYFG8CR6Zt8Tf8_ZIwck6UVayrqpLb30EdUeBUPLXzmAvmQv8v0OJUTP0"/>
+</div>
+<div class="flex-1 p-6 flex flex-col justify-center">
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-xl font-bold text-primary font-headline">Azure Bay Residences</h4>
+<span class="text-xs font-bold tracking-widest bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded">CONTRACT SIGNED</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4 line-clamp-2">Premium waterfront development in the North District. Final structural inspection completed on Oct 12.</p>
+<div class="flex items-center gap-4 mt-auto pt-4 border-t border-outline-variant/10">
+<div class="flex items-center gap-1 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span> 2 hours ago
+                                    </div>
+<div class="flex items-center gap-1 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-sm" data-icon="person">person</span> Sarah Jenkins (Agent)
+                                    </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Deal Card 2 -->
+<div class="group bg-surface-container-low rounded-xl p-1 overflow-hidden transition-all hover:bg-white hover:shadow-xl hover:shadow-primary/5">
+<div class="flex flex-col md:flex-row">
+<div class="w-full md:w-64 h-48 overflow-hidden rounded-lg m-1">
+<img alt="Penthouse view" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="luxurious penthouse interior with minimalist decor and expansive city skyline views through large industrial style windows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQi0LJ4pZnS0mgDu0ewt6qKJ9XkpnSL_EnsymcnkAG4YQvKKKXWqU0jnJEEuUsZqv6-3-75Z-e0r8CJpybtcbQx5QXfbSiS9uUehondk2U5CV0cko8yI8YAnmV8IYNc6Ih-fLMxCkoUUMLiPIPjpjMrxPQF6cvXh9nphEacWbiiyLDy46X0iniiLzMtChAU-HJYYEJmT_BxGIXDnBRfED092hpH9J_JReo8fjjYJs-ZbdHKOSzt_XK8wDAzRIhyrIJMsccrGtTPMk"/>
+</div>
+<div class="flex-1 p-6 flex flex-col justify-center">
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-xl font-bold text-primary font-headline">The Skyline Atrium</h4>
+<span class="text-xs font-bold tracking-widest bg-tertiary-fixed text-on-tertiary-fixed px-3 py-1 rounded">NEGOTIATION</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4 line-clamp-2">Unit 402 - Price revision requested by vendor. Appraisal reports have been attached to the portal.</p>
+<div class="flex items-center gap-4 mt-auto pt-4 border-t border-outline-variant/10">
+<div class="flex items-center gap-1 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span> Yesterday
+                                    </div>
+<div class="flex items-center gap-1 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-sm" data-icon="description">description</span> 4 New Documents
+                                    </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar Insights -->
+<div class="space-y-8">
+<h3 class="text-2xl font-bold text-primary font-headline">Market Pulse</h3>
+<!-- Insight Card 1 -->
+<div class="bg-surface-container p-6 rounded-xl relative overflow-hidden">
+<div class="relative z-10">
+<h5 class="font-bold text-primary mb-2">Investment Growth</h5>
+<p class="text-sm text-on-surface-variant mb-6">Your residential assets are outperforming the local market average by 1.8%.</p>
+<!-- Custom ROI Gauge -->
+<div class="flex items-center gap-4">
+<div class="relative w-16 h-16 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-outline-variant/20" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-secondary" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175" stroke-dashoffset="40" stroke-width="6"></circle>
+</svg>
+<span class="absolute text-xs font-bold text-primary">72%</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">ROI Health Score</p>
+<p class="text-lg font-bold text-secondary">Excellent</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Upcoming Visit Sidebar Widget -->
+<div class="bg-white p-6 rounded-xl border border-outline-variant/10 shadow-sm">
+<h5 class="font-bold text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="event">event</span> Next Visit
+                        </h5>
+<div class="space-y-4">
+<div class="flex gap-4">
+<div class="bg-surface-container text-primary p-2 rounded flex flex-col items-center justify-center min-w-[50px]">
+<span class="text-xs font-bold uppercase">Oct</span>
+<span class="text-lg font-black">24</span>
+</div>
+<div>
+<p class="font-bold text-sm">Oak Ridge Estates</p>
+<p class="text-xs text-on-surface-variant">Guided Walkthrough</p>
+</div>
+</div>
+<button class="w-full py-2 border border-outline text-on-surface-variant rounded font-bold text-xs hover:bg-surface-container-low transition-colors">
+                                Add to Calendar
+                            </button>
+</div>
+</div>
+<!-- Investment Tip -->
+<div class="bg-primary-container p-6 rounded-xl text-on-primary-container relative">
+<h5 class="font-bold mb-2">Portfolio Suggestion</h5>
+<p class="text-sm opacity-80 mb-4">Commercial spaces in the South Quay are showing high yield potential. Would you like a curated list?</p>
+<a class="inline-flex items-center gap-2 text-sm font-bold text-primary-fixed-dim hover:gap-3 transition-all" href="#">
+                            View Opportunities <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Navigation (Visible on mobile only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-slate-50 dark:bg-slate-950 flex justify-around items-center h-16 z-50 border-t border-slate-100 dark:border-slate-800">
+<a class="flex flex-col items-center justify-center text-emerald-800 dark:text-emerald-400" href="#">
+<span class="material-symbols-outlined" data-icon="domain" style="font-variation-settings: 'FILL' 1;">domain</span>
+<span class="text-[10px] font-bold">Portfolio</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="text-[10px] font-medium">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="text-[10px] font-medium">Visits</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="text-[10px] font-medium">Billing</span>
+</a>
+</nav>
+</body></html>

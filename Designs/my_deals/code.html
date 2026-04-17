@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Deals | Dyna Estate</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#b4c6f4",
+                        "secondary-container": "#beead1",
+                        "inverse-surface": "#2e3132",
+                        "on-secondary-fixed-variant": "#274e3d",
+                        "outline-variant": "#c5c6cf",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "on-surface-variant": "#44464e",
+                        "primary-fixed": "#d9e2ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#a5833f",
+                        "outline": "#75777f",
+                        "on-primary-fixed-variant": "#34466d",
+                        "on-tertiary-fixed": "#261900",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#edeeef",
+                        "on-secondary-container": "#436b58",
+                        "tertiary-fixed-dim": "#e9c176",
+                        "tertiary-fixed": "#ffdea5",
+                        "primary": "#00081e",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-tint": "#4c5e86",
+                        "on-primary-container": "#7687b2",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#d9dadb",
+                        "secondary-fixed": "#c1ecd4",
+                        "secondary": "#3f6653",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#e7e8e9",
+                        "on-primary-fixed": "#041a3f",
+                        "on-surface": "#191c1d",
+                        "inverse-primary": "#b4c6f4",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "secondary-fixed-dim": "#a5d0b9",
+                        "background": "#f8f9fa",
+                        "surface-bright": "#f8f9fa",
+                        "on-secondary-fixed": "#002114",
+                        "surface-container-low": "#f3f4f5",
+                        "surface-variant": "#e1e3e4",
+                        "tertiary": "#0f0800",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#5d4201",
+                        "primary-container": "#0a1f44",
+                        "tertiary-container": "#2d1e00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-hero-gradient {
+            background: radial-gradient(circle at top left, #00081e 0%, #0a1f44 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<div class="flex min-h-screen">
+<!-- SideNavBar Component -->
+<aside class="hidden lg:flex flex-col h-screen sticky left-0 top-0 p-4 gap-2 bg-slate-50 dark:bg-slate-950 w-64 border-r-0">
+<div class="px-4 py-6 mb-4">
+<h1 class="text-lg font-black text-slate-900 dark:text-white uppercase tracking-widest">Dyna Estate</h1>
+<p class="text-xs text-slate-500 font-medium tracking-tight">Premium Portal</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 bg-white dark:bg-slate-900 text-emerald-800 dark:text-emerald-400 rounded-lg px-4 py-3 shadow-sm border border-slate-100/10 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+<span class="font-medium">Portfolio</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-900/50 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="font-medium">Marketplace</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-900/50 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-medium">Site Visits</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-900/50 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-medium">Financials</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-900/50 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span class="font-medium">Support</span>
+</a>
+</nav>
+<div class="mt-auto space-y-4">
+<button class="w-full bg-primary text-on-primary py-3 rounded-lg font-bold text-sm shadow-lg shadow-primary/10 active:scale-95 transition-all">
+                    Book New Visit
+                </button>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-900/50 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-medium">Log Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 min-w-0">
+<!-- TopNavBar Component -->
+<header class="fixed top-0 w-full lg:w-[calc(100%-16rem)] flex justify-between items-center px-8 h-16 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-md z-50">
+<div class="flex items-center gap-8">
+<div class="hidden md:flex items-center gap-6">
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-slate-900 transition-colors" href="#">Dashboard</a>
+<a class="text-slate-900 dark:text-white font-bold border-b-2 border-emerald-800 dark:border-emerald-400 pb-1" href="#">Listings</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-slate-900 transition-colors" href="#">Visits</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-slate-900 transition-colors" href="#">Invoices</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:text-slate-950 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:text-slate-950 transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<img alt="User profile" class="w-8 h-8 rounded-full border border-outline-variant/15" data-alt="professional portrait of a luxury real estate client with a confident smile in a bright minimalist office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXY8OSrF7k9qSryUxFj8gjqxkRTEwiCD_u9iKwHif0aehieOiOOaGpKyqUFPswy8Xeq-e6u_7JqvZDhPgTyNL_ziGGT_1j3d4ECSW4K38iU9-X-lf8g9QC3yGxQFky6dAmLxWViH4NVFlgXPzbKziCGLZHdcvDfJkSzRAw6NnLZEbifCMi6eIK37EwGdq5ljxVvt0rLX6IGe-0SyfBQ-69rU4m0myYqiUW7VIPkAvRcDuwofGscXWh9EZXJxEw9nghx8YuPps-hEM"/>
+</div>
+</header>
+<div class="pt-24 px-8 pb-12 max-w-7xl mx-auto">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div class="space-y-2">
+<span class="text-[0.6875rem] font-bold tracking-widest text-on-tertiary-container bg-tertiary-fixed py-1 px-3 rounded-full uppercase">Active Portfolio</span>
+<h2 class="text-5xl font-extrabold tracking-tighter text-primary">My Deals</h2>
+<p class="text-on-surface-variant max-w-md">Manage and track your ongoing property transactions and historical investments.</p>
+</div>
+<!-- Filters and Sorting -->
+<div class="flex items-center gap-3">
+<div class="relative">
+<select class="appearance-none bg-surface-container-high border-none rounded-lg px-4 py-2.5 pr-10 text-sm font-medium focus:ring-2 focus:ring-primary/10 transition-all">
+<option>All Statuses</option>
+<option>In Progress</option>
+<option>Under Review</option>
+<option>Closed</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 pointer-events-none text-outline" data-icon="expand_more">expand_more</span>
+</div>
+<button class="flex items-center gap-2 bg-surface-container-high px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="sort">sort</span>
+                            Sort by Date
+                        </button>
+</div>
+</div>
+<!-- Featured Bento Grid Section -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<!-- ROI Insight Card (Bento Style) -->
+<div class="md:col-span-1 bg-secondary-container p-8 rounded-xl flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-on-secondary-container mb-4" data-icon="trending_up">trending_up</span>
+<h3 class="text-2xl font-bold text-on-secondary-container mb-2">Portfolio Health</h3>
+<p class="text-on-secondary-fixed-variant/80 text-sm leading-relaxed">Your active deals are showing a projected ROI of 8.4% above market average.</p>
+</div>
+<div class="mt-8">
+<div class="w-full bg-on-secondary-container/10 h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[84%]"></div>
+</div>
+<p class="text-[0.6875rem] font-bold mt-2 text-on-secondary-container uppercase tracking-widest">Target Yield Achieved</p>
+</div>
+</div>
+<!-- Main Deals List (Bento-fied) -->
+<div class="md:col-span-2 space-y-4">
+<!-- Deal Entry 1: In Progress -->
+<div class="group relative flex items-center gap-6 bg-surface-container-lowest p-5 rounded-xl transition-all duration-300 hover:scale-[1.01] hover:shadow-xl hover:shadow-primary/5">
+<div class="w-32 h-24 rounded-lg overflow-hidden flex-shrink-0">
+<img alt="The Azure Penthouse" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="ultra-modern luxury penthouse with floor to ceiling windows overlooking a sunset cityscape with warm ambient interior lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJoT_yRAaED54IsRPM--RWqJEeWzydXuZP5hFHi48e4CHillZz45uEjFgSqntGW9n5f550qgahCBL1EuiZ3K8xRvhXXru9Y-eNe3wlOKaZgGLBBI37on5PtcclGeQ54cWSu8hfCSxlDb3XfjRPuVDHsaI4hWU5PjSkLerQNdH4HmTzEf-V-eine-9TS1eQf5A0uXtF8SSWV1dHN2l8Pocq7yzbEhdgKjqNQRrBzDG60CzOSx-wW9AhArgkkDEhh2lcHUknD6bfVgg"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-[0.625rem] font-bold tracking-widest text-secondary uppercase">In Progress</span>
+</div>
+<h4 class="text-lg font-bold text-primary truncate">The Azure Penthouse</h4>
+<p class="text-xs text-on-surface-variant">Closing Date: Oct 14, 2023</p>
+</div>
+<div class="text-right px-4">
+<p class="text-lg font-bold text-primary">$4,250,000</p>
+<p class="text-[0.6875rem] text-outline font-medium">Escrow Stage 3</p>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-outline" data-icon="arrow_forward_ios">arrow_forward_ios</span>
+</button>
+</div>
+<!-- Deal Entry 2: Under Review -->
+<div class="group relative flex items-center gap-6 bg-surface-container-lowest p-5 rounded-xl transition-all duration-300 hover:scale-[1.01] hover:shadow-xl hover:shadow-primary/5">
+<div class="w-32 h-24 rounded-lg overflow-hidden flex-shrink-0">
+<img alt="Whispering Pines Villa" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="expansive mediterranean style villa with white walls and terracotta roof nestled in lush green pines at dusk" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKHsIdhahfsxURPhM_TAWjtQOhR-AFn6XJiCHWWamyZIqr8mBGL0vNgFIIjTld-BXIv2yqesC51ez5JbFwYdlTlkb72xNR6o8G8OO0HIGNbHRGrAbWDEa93HyP8zy6tq6UMl-xKaphEJxbcmmsUWpFjvmowDBCerzc2lB4cgnVHmmkyKtDjmGUSXFerZIUjhnMPeJLGmPkQmB9KUMAVjac21mDUyiyFNNV5SOvWJNiSoMnhWsyHFzLvr9RG78BOhgnV_SxYZIPuII"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+<span class="text-[0.625rem] font-bold tracking-widest text-on-tertiary-fixed-variant uppercase">Under Review</span>
+</div>
+<h4 class="text-lg font-bold text-primary truncate">Whispering Pines Villa</h4>
+<p class="text-xs text-on-surface-variant">Closing Date: Nov 02, 2023</p>
+</div>
+<div class="text-right px-4">
+<p class="text-lg font-bold text-primary">$2,890,000</p>
+<p class="text-[0.6875rem] text-outline font-medium">Compliance Check</p>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-outline" data-icon="arrow_forward_ios">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Secondary Grid Section -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<!-- History & Archives -->
+<div class="md:col-span-3 space-y-4">
+<h3 class="text-sm font-bold tracking-widest text-outline uppercase mb-6">Historical Transactions</h3>
+<!-- Deal Entry 3: Closed -->
+<div class="flex items-center gap-6 bg-surface-container-low p-5 rounded-xl border border-transparent hover:border-outline-variant/20 transition-all opacity-80 hover:opacity-100">
+<div class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0 grayscale hover:grayscale-0 transition-all">
+<img alt="Harbor Light Loft" class="w-full h-full object-cover" data-alt="industrial chic urban loft with exposed brick and large factory windows looking out over a harbor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuzn3eN9tGIpJENtX9qWJRSthe_J1rqhzyBXuC1-oxbOWDCQ5s8zV0bZwVbW26hoXA34OffmkrjtdutnVSZsJQICyInhwfGr_wHRoJZit_WNheVV1IHNTWa0g0ibNJZ8_bFSPcdU4pIXVg-56_24ru7dkyMZi_-qEef-FFShm_FiyDh6A04mLZe26vNA0KiQ2LjnApgVthQ7RIaWjgOimxyav71G0U4ltK9r_ofBQf8lpQx16Bi-bz3raBijVxTziBH7vZVT2Sido"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span class="text-[0.625rem] font-bold tracking-widest text-outline uppercase">Closed</span>
+</div>
+<h4 class="text-base font-bold text-primary truncate">Harbor Light Loft</h4>
+<p class="text-xs text-on-surface-variant">Closed: Aug 20, 2023</p>
+</div>
+<div class="text-right px-4">
+<p class="text-base font-bold text-primary">$1,150,000</p>
+<p class="text-[0.6875rem] text-secondary font-bold">+12% Yield</p>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-outline" data-icon="description">description</span>
+</button>
+</div>
+<!-- Deal Entry 4: Closed -->
+<div class="flex items-center gap-6 bg-surface-container-low p-5 rounded-xl border border-transparent hover:border-outline-variant/20 transition-all opacity-80 hover:opacity-100">
+<div class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0 grayscale hover:grayscale-0 transition-all">
+<img alt="Skyline Residence" class="w-full h-full object-cover" data-alt="sleek modern kitchen with dark marble counters and golden accents in a high-rise luxury apartment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDksG3LDkm3GNxG9omleUG3yuDeG5ipRCORaQ5msMP8s91E00S3vzgDJwCOzxq9kT_dMaeICwXCYLC-l--WUpWkWkGkQyahGsn7cNFuX61JiL_M7C15gSCUoyXaKYtz34yua-lSu0BR1147dG2UJptW2HDyVRYC5nummJUp11fyWe9pClWWXUNQU--iowPLXSCbqO6aj2hGgSzUSkvc9vbtdkuF4cN4yrqWwvj1YPSkkrNzYdyHEeKzHxcKqPlTcfZy6XTGtBUvHp0"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span class="text-[0.625rem] font-bold tracking-widest text-outline uppercase">Closed</span>
+</div>
+<h4 class="text-base font-bold text-primary truncate">Skyline Residence</h4>
+<p class="text-xs text-on-surface-variant">Closed: May 12, 2023</p>
+</div>
+<div class="text-right px-4">
+<p class="text-base font-bold text-primary">$3,400,000</p>
+<p class="text-[0.6875rem] text-secondary font-bold">+8.5% Yield</p>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-outline" data-icon="description">description</span>
+</button>
+</div>
+</div>
+<!-- Sidebar Stats/Action -->
+<div class="md:col-span-1 space-y-6">
+<div class="bg-primary p-6 rounded-xl text-on-primary">
+<h4 class="text-lg font-bold mb-4 leading-tight">Need help with a transaction?</h4>
+<p class="text-sm text-primary-fixed-dim mb-6 leading-relaxed">Your dedicated advisor is available for a call to discuss your current deals.</p>
+<button class="w-full bg-tertiary-fixed-dim text-on-tertiary-fixed font-bold py-3 rounded-lg text-sm transition-transform active:scale-95">
+                                Contact Advisor
+                            </button>
+</div>
+<div class="p-6 rounded-xl border border-outline-variant/20">
+<h4 class="text-xs font-bold tracking-widest text-outline uppercase mb-4">Quick Stats</h4>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-sm text-on-surface-variant">Active Equity</span>
+<span class="text-sm font-bold">$7.14M</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-sm text-on-surface-variant">Pending ROI</span>
+<span class="text-sm font-bold text-secondary">+$420k</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-sm text-on-surface-variant">Avg. Timeline</span>
+<span class="text-sm font-bold">42 Days</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Navigation (BottomNavBar) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-slate-50/95 backdrop-blur-lg flex items-center justify-around px-4 z-50">
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[0.625rem] font-medium">Dashboard</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-emerald-800">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="text-[0.625rem] font-bold">My Deals</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="text-[0.625rem] font-medium">Market</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[0.625rem] font-medium">Profile</span>
+</button>
+</nav>
+</body></html>
