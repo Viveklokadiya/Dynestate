@@ -36,6 +36,7 @@ export default function PropertyCard({ property, onBook }) {
         <div className="flex items-center justify-between mb-4">
           <p className="text-lg font-headline font-extrabold text-teal-600">
             {formatCurrency(property.price)}
+            {property.isRent && <span className="text-sm font-semibold text-slate-400">/mo</span>}
           </p>
           {property.area && (
             <span className="text-xs text-slate-400 font-medium">{property.area}</span>

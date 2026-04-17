@@ -27,10 +27,8 @@ export default function BookingModal({ property, isOpen, isSubmitting, onClose, 
         aria-modal="true"
         aria-labelledby="booking-title"
       >
-        {/* Top accent */}
         <div className="h-1" style={{ background: "linear-gradient(90deg,#0d9488,#0ea5e9,#10b981)" }} />
 
-        {/* Header */}
         <div className="flex items-start justify-between px-6 pt-5 pb-4 border-b border-border">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-primary-soft flex items-center justify-center flex-shrink-0">
@@ -49,10 +47,8 @@ export default function BookingModal({ property, isOpen, isSubmitting, onClose, 
           </button>
         </div>
 
-        {/* Form */}
         <div className="px-6 py-5">
           <form className="space-y-4" onSubmit={handleSubmit}>
-            {/* Property */}
             <div>
               <label className={labelCls}>Selected Property</label>
               <div className="input-field flex items-center gap-2 bg-primary-soft border-primary-mid text-primary-dark cursor-default">
@@ -61,7 +57,6 @@ export default function BookingModal({ property, isOpen, isSubmitting, onClose, 
               </div>
             </div>
 
-            {/* Date + Time */}
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className={labelCls} htmlFor="bk-date">Preferred Date</label>
@@ -73,13 +68,11 @@ export default function BookingModal({ property, isOpen, isSubmitting, onClose, 
               </div>
             </div>
 
-            {/* Remarks */}
             <div>
               <label className={labelCls} htmlFor="bk-remarks">Remarks</label>
               <textarea id="bk-remarks" name="remarks" rows={3} placeholder="Optional notes for the agent" value={formState.remarks} onChange={updateField} className="input-field text-sm resize-none" />
             </div>
 
-            {/* Actions */}
             <div className="flex gap-3 pt-1">
               <button type="button" onClick={onClose} className="btn-ghost flex-1 py-3 text-sm">Cancel</button>
               <button type="submit" disabled={isSubmitting} className="btn-primary flex-1 py-3 text-sm flex items-center justify-center gap-2 disabled:opacity-60">

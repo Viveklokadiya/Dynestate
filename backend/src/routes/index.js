@@ -1,5 +1,6 @@
 import { Router } from "express";
 import authRoutes from "./auth.js";
+import contactsRoutes from "./contacts.js";
 import dashboardRoutes from "./dashboard.js";
 import dealsRoutes from "./deals.js";
 import invoicesRoutes from "./invoices.js";
@@ -13,6 +14,7 @@ const router = Router();
 router.use("/auth", authRoutes);
 
 // Protected — require x-user-email header (enforced per-route via requireUserContext)
+router.use("/contacts", contactsRoutes);
 router.use("/dashboard", dashboardRoutes);
 router.use("/deals", dealsRoutes);
 router.use("/invoices", invoicesRoutes);

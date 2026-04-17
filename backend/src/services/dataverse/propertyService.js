@@ -9,6 +9,7 @@ const PROPERTY_FIELDS = Object.freeze({
   type: "dyn_propertytype",
   listingType: "dyn_listingtype",
   price: "dyn_price",
+  rentAmount: "dyn_rentamount",
   status: "dyn_status",
   area: "dyn_area",
   location: "dyn_location",
@@ -24,12 +25,19 @@ function getFormattedValue(record, logicalName) {
 }
 
 function mapProperty(record) {
+  const listingType = getFormattedValue(record, PROPERTY_FIELDS.listingType);
+  const isRent = String(listingType || "").toLowerCase().includes("rent");
+  const price = isRent
+    ? Number(record[PROPERTY_FIELDS.rentAmount] || 0)
+    : Number(record[PROPERTY_FIELDS.price] || 0);
+
   return {
     id: record[PROPERTY_FIELDS.id],
     name: record[PROPERTY_FIELDS.name],
     propertyType: getFormattedValue(record, PROPERTY_FIELDS.type),
-    listingType: getFormattedValue(record, PROPERTY_FIELDS.listingType),
-    price: Number(record[PROPERTY_FIELDS.price] || 0),
+    listingType,
+    price,
+    isRent,
     status: getFormattedValue(record, PROPERTY_FIELDS.status),
     area: record[PROPERTY_FIELDS.area],
     location: record[PROPERTY_FIELDS.location],

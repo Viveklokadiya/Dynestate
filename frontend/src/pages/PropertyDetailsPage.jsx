@@ -86,8 +86,11 @@ export default function PropertyDetailsPage() {
             )}
           </div>
           <div className="text-left sm:text-right shrink-0">
-            <p className="text-xs text-slate-400 mb-0.5">Listed Price</p>
-            <p className="text-2xl font-extrabold text-teal-600">{formatCurrency(property.price)}</p>
+            <p className="text-xs text-slate-400 mb-0.5">{property.isRent ? "Rent / Month" : "Listed Price"}</p>
+            <p className="text-2xl font-extrabold text-teal-600">
+              {formatCurrency(property.price)}
+              {property.isRent && <span className="text-lg font-semibold text-slate-400">/mo</span>}
+            </p>
           </div>
         </div>
       </div>

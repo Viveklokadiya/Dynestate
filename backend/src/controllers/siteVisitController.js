@@ -39,14 +39,15 @@ export const listMySiteVisits = asyncHandler(async (req, res) => {
 export const createMySiteVisit = asyncHandler(async (req, res) => {
   validateBookingPayload(req.body);
 
-  const contact = await getContactByEmail(req.user.email);
-  const createdVisit = await createSiteVisitForContact(contact.id, req.body);
+  const contactId = req.body.clientContactId
+    ? req.body.clientContactId
+    : (await getContactByEmail(req.user.email)).id;
+
+  const createdVisit = await createSiteVisitForContact(contactId, req.body);
 
   res.status(201).json({
     data: createdVisit,
-    meta: {
-      contactId: contact.id
-    }
+    meta: { contactId }
   });
 });
 

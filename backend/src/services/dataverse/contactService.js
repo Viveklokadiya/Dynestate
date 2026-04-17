@@ -105,13 +105,15 @@ export async function createContactWithPassword(fullName, email, passHash) {
 export async function getAllContacts() {
   const response = await dataverseRequest(CONTACT_ENTITY_SET, {
     query: {
-      $select: `${CONTACT_FIELDS.id},${CONTACT_FIELDS.fullName},${CONTACT_FIELDS.email}`
+      $select: `${CONTACT_FIELDS.id},${CONTACT_FIELDS.fullName},${CONTACT_FIELDS.email},${CONTACT_FIELDS.mobile}`,
+      $orderby: `${CONTACT_FIELDS.fullName} asc`
     }
   });
   return extractCollection(response).map((c) => ({
     id: c[CONTACT_FIELDS.id],
     fullName: c[CONTACT_FIELDS.fullName],
-    email: c[CONTACT_FIELDS.email]
+    email: c[CONTACT_FIELDS.email],
+    mobile: c[CONTACT_FIELDS.mobile] || null
   }));
 }
 
